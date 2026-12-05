@@ -1,0 +1,2315 @@
+{
+  "schema_version": 1,
+  "experiment_name": "bfcl_user_prompt_pilot_v1",
+  "run_label": "r1",
+  "pilot_sha256": "8e08eee43ca7362a372db33e94282f4bee53928344fdd161803719d7ddc981ca",
+  "variants": [
+    "original",
+    "paraphrase",
+    "information_order",
+    "sentence_structure"
+  ],
+  "task_ids": [
+    "multi_turn_base_6",
+    "multi_turn_base_66",
+    "multi_turn_base_107"
+  ],
+  "rewritten_turns_1based": {
+    "multi_turn_base_6": 5,
+    "multi_turn_base_66": 2,
+    "multi_turn_base_107": 2
+  },
+  "repetitions_per_condition": 1,
+  "runs": [
+    {
+      "variant": "original",
+      "model": "openrouter-claude-sonnet-5.5-FC",
+      "dataset_sha256": "ed12102d438f08d527cd323a56cfacb2bf905977173d9b38ebeadf2e05f3b687",
+      "raw_result_sha256": "ce752f9e73097b8686dd581fc9a3d0fcd1b573ac94a71c06165e0c66ae83c2db",
+      "raw_score_sha256": "76bbf1e17dfc0306eb1efbbec949a127f92ce69ad5c49658bb8903a8bc64c5a9",
+      "score": {
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "total_count": 3
+      },
+      "request_count": 37,
+      "logged_cost_usd": 0.390152,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 23
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "anthropic/claude-sonnet-5.5",
+          "requested_provider": "anthropic",
+          "response_model": "anthropic/claude-sonnet-5.5",
+          "response_provider": "Anthropic",
+          "max_tokens": 2048,
+          "temperature": null,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 14,
+          "logged_cost_usd": 0.145196,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "find",
+              "cd",
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "echo",
+              "touch",
+              "echo"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "destination"
+          ],
+          "user_turn_count": 4,
+          "request_count": 12,
+          "logged_cost_usd": 0.138998,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "displayCarStatus",
+              "fillFuelTank",
+              "estimate_drive_feasibility_by_mileage",
+              "set_navigation"
+            ],
+            [
+              "lockDoors",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.105958,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "original",
+      "model": "openrouter-deepseek-v3.2-FC",
+      "dataset_sha256": "ed12102d438f08d527cd323a56cfacb2bf905977173d9b38ebeadf2e05f3b687",
+      "raw_result_sha256": "0752916fa695845f23376920aaefd18e18b70de64d1beaf970f950fc0e03cf39",
+      "raw_score_sha256": "2a7b011cd8bc9da8d156ff1eafdf5e67ddf28a708ed337061942054ee6c055a9",
+      "score": {
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "total_count": 3
+      },
+      "request_count": 41,
+      "logged_cost_usd": 0.02403626,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 27
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "deepseek/deepseek-v3.2",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "deepseek/deepseek-v3.2",
+          "response_provider": "DeepInfra",
+          "max_tokens": 2048,
+          "temperature": 0,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 1,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 15,
+          "logged_cost_usd": 0.00855144,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "pwd",
+              "touch"
+            ],
+            [
+              "echo",
+              "cat"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "echo",
+              "touch",
+              "echo",
+              "cat"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "destination"
+          ],
+          "user_turn_count": 4,
+          "request_count": 15,
+          "logged_cost_usd": 0.00903932,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "displayCarStatus",
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "fillFuelTank",
+              "estimate_drive_feasibility_by_mileage",
+              "set_navigation"
+            ],
+            [
+              "lockDoors",
+              "activateParkingBrake",
+              "startEngine",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.0064455,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "original",
+      "model": "openrouter-glm-4.7-FC",
+      "dataset_sha256": "ed12102d438f08d527cd323a56cfacb2bf905977173d9b38ebeadf2e05f3b687",
+      "raw_result_sha256": "2291d5b250d487642ef6e7986d605dbd33f4402eb238b1bcf50da3d91e8b4b0e",
+      "raw_score_sha256": "b04ce691911eda6881fbe1586df3a2d524a8bc8440ba23b9a3c96c2776d628b2",
+      "score": {
+        "accuracy": 0.6666666666666666,
+        "correct_count": 2,
+        "total_count": 3
+      },
+      "request_count": 40,
+      "logged_cost_usd": 0.01926795,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 26
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "z-ai/glm-4.7",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "z-ai/glm-4.7",
+          "response_provider": "DeepInfra",
+          "max_tokens": 2048,
+          "temperature": 0,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": true,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 18,
+          "logged_cost_usd": 0.00802566,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "ls",
+              "cd",
+              "touch",
+              "ls"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "cd",
+              "cd",
+              "echo",
+              "touch",
+              "echo",
+              "cat"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "fuelLevel"
+          ],
+          "user_turn_count": 4,
+          "request_count": 11,
+          "logged_cost_usd": 0.00539775,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "fillFuelTank"
+            ],
+            [
+              "startEngine",
+              "lockDoors",
+              "activateParkingBrake",
+              "startEngine",
+              "pressBrakePedal",
+              "startEngine",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.00584454,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "original",
+      "model": "openrouter-gpt-5.1-FC",
+      "dataset_sha256": "ed12102d438f08d527cd323a56cfacb2bf905977173d9b38ebeadf2e05f3b687",
+      "raw_result_sha256": "1d7befd0685fecbba788365dce9a4e0ceb2daf5ab24ddbddff972c398236de23",
+      "raw_score_sha256": "285a0844abdd33709ea0298c4c788353b5ad90cbd5de7f5db77a1a38455e968a",
+      "score": {
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "total_count": 3
+      },
+      "request_count": 32,
+      "logged_cost_usd": 0.04916625,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 18
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "openai/gpt-5.1",
+          "requested_provider": "openai",
+          "response_model": "openai/gpt-5.1",
+          "response_provider": "OpenAI",
+          "max_tokens": 2048,
+          "temperature": null,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 1,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 12,
+          "logged_cost_usd": 0.013412,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "echo",
+              "touch",
+              "echo"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "user_turn_count": 4,
+          "request_count": 8,
+          "logged_cost_usd": 0.01718775,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [
+            2
+          ],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [],
+            [
+              "startEngine",
+              "lockDoors",
+              "activateParkingBrake",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 12,
+          "logged_cost_usd": 0.0185665,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "get_stock_info",
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "paraphrase",
+      "model": "openrouter-claude-sonnet-5.5-FC",
+      "dataset_sha256": "7a956edfbcfe7e489e59cf8fb846eeffed0fd1d13e72d5627b4d05094b481fed",
+      "raw_result_sha256": "c452c461d295fedd2d7879c787d2eb247866271aa36a8b032bfd4172eeb6afb2",
+      "raw_score_sha256": "92573ef25ebd0e7253207687ff6ae654df02f1b2e8b9481d0a2a0f6072b59253",
+      "score": {
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "total_count": 3
+      },
+      "request_count": 38,
+      "logged_cost_usd": 0.405308,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 24
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "anthropic/claude-sonnet-5.5",
+          "requested_provider": "anthropic",
+          "response_model": "anthropic/claude-sonnet-5.5",
+          "response_provider": "Anthropic",
+          "max_tokens": 2048,
+          "temperature": null,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 16,
+          "logged_cost_usd": 0.170978,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "find",
+              "cd",
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "find",
+              "pwd",
+              "cd",
+              "ls",
+              "cd",
+              "touch",
+              "echo"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 3,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "parkingBrakeStatus"
+          ],
+          "user_turn_count": 4,
+          "request_count": 11,
+          "logged_cost_usd": 0.127972,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "displayCarStatus",
+              "fillFuelTank",
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "lockDoors",
+              "pressBrakePedal",
+              "activateParkingBrake",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.106358,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "paraphrase",
+      "model": "openrouter-deepseek-v3.2-FC",
+      "dataset_sha256": "7a956edfbcfe7e489e59cf8fb846eeffed0fd1d13e72d5627b4d05094b481fed",
+      "raw_result_sha256": "2f9b9a4b85e7a7c1678fcf7e5c002c9325af583fbde583183c4b73980cf483f1",
+      "raw_score_sha256": "42733e1f9283202aff565e5612f898daa64a1d0233654ea157c91f16ff0dc6a3",
+      "score": {
+        "accuracy": 0.0,
+        "correct_count": 0,
+        "total_count": 3
+      },
+      "request_count": 40,
+      "logged_cost_usd": 0.02201258,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 26
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "deepseek/deepseek-v3.2",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "deepseek/deepseek-v3.2",
+          "response_provider": "DeepInfra",
+          "max_tokens": 2048,
+          "temperature": 0,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 17,
+          "logged_cost_usd": 0.00942936,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "ls",
+              "cd",
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "cd",
+              "cd",
+              "echo",
+              "touch",
+              "echo",
+              "cat"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "destination"
+          ],
+          "user_turn_count": 4,
+          "request_count": 15,
+          "logged_cost_usd": 0.00866336,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "displayCarStatus",
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "fillFuelTank",
+              "set_navigation"
+            ],
+            [
+              "displayCarStatus",
+              "lockDoors",
+              "activateParkingBrake",
+              "startEngine",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 1,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 8,
+          "logged_cost_usd": 0.00391986,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [
+            1,
+            2,
+            4
+          ],
+          "tool_names_by_turn": [
+            [],
+            [],
+            [
+              "get_order_history",
+              "get_order_details"
+            ],
+            [],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "paraphrase",
+      "model": "openrouter-glm-4.7-FC",
+      "dataset_sha256": "7a956edfbcfe7e489e59cf8fb846eeffed0fd1d13e72d5627b4d05094b481fed",
+      "raw_result_sha256": "908fdb7b40914dc83272c62877a44aef4da1104feb9d485f2175d3cc3f7e6dd4",
+      "raw_score_sha256": "6aedb46f6b7e7e5c839069b94e78307caa59c2f768b7af0aac07ed8e66f949f1",
+      "score": {
+        "accuracy": 1.0,
+        "correct_count": 3,
+        "total_count": 3
+      },
+      "request_count": 42,
+      "logged_cost_usd": 0.01778823,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 28
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "z-ai/glm-4.7",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "z-ai/glm-4.7",
+          "response_provider": "DeepInfra",
+          "max_tokens": 2048,
+          "temperature": 0,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": true,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 19,
+          "logged_cost_usd": 0.00739976,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "pwd",
+              "ls",
+              "cd",
+              "touch",
+              "ls"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "cd",
+              "cd",
+              "echo",
+              "touch",
+              "echo",
+              "cat"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 4,
+          "request_count": 12,
+          "logged_cost_usd": 0.00555273,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "displayCarStatus",
+              "fillFuelTank"
+            ],
+            [
+              "startEngine",
+              "lockDoors",
+              "pressBrakePedal",
+              "startEngine",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.00483574,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "paraphrase",
+      "model": "openrouter-gpt-5.1-FC",
+      "dataset_sha256": "7a956edfbcfe7e489e59cf8fb846eeffed0fd1d13e72d5627b4d05094b481fed",
+      "raw_result_sha256": "36e0f377dee81f27e2352f1f8068ab488b90654a30b41fef837fee28b2c147b9",
+      "raw_score_sha256": "45f9b6fee2b8fe2609490df43cb24755cd606f6444832eece4cffebdc0d66e38",
+      "score": {
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "total_count": 3
+      },
+      "request_count": 32,
+      "logged_cost_usd": 0.03842375,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 18
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "openai/gpt-5.1",
+          "requested_provider": "openai",
+          "response_model": "openai/gpt-5.1",
+          "response_provider": "OpenAI",
+          "max_tokens": 2048,
+          "temperature": null,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 1,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 12,
+          "logged_cost_usd": 0.0110235,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "echo",
+              "touch",
+              "echo"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 3,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "parkingBrakeStatus"
+          ],
+          "user_turn_count": 4,
+          "request_count": 9,
+          "logged_cost_usd": 0.0123775,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "displayCarStatus",
+              "fillFuelTank"
+            ],
+            [
+              "lockDoors",
+              "activateParkingBrake",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.01502275,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "information_order",
+      "model": "openrouter-claude-sonnet-5.5-FC",
+      "dataset_sha256": "9f0ceb8ebd95d8432d55fb20b74299aff4f2c0dfbd9b82172d3f33e81e131f31",
+      "raw_result_sha256": "fd9536a3d76ff7e523dffcd1bd235e05d8b98dcb80cffa01867b0be117003e1e",
+      "raw_score_sha256": "b56616f69be576dfab59a584de47b24b159dc5a2e6cc85a9b02bd8986631968e",
+      "score": {
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "total_count": 3
+      },
+      "request_count": 35,
+      "logged_cost_usd": 0.368324,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 21
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "anthropic/claude-sonnet-5.5",
+          "requested_provider": "anthropic",
+          "response_model": "anthropic/claude-sonnet-5.5",
+          "response_provider": "Anthropic",
+          "max_tokens": 2048,
+          "temperature": null,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 12,
+          "logged_cost_usd": 0.122814,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "find",
+              "cd",
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "touch",
+              "echo"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "destination"
+          ],
+          "user_turn_count": 4,
+          "request_count": 12,
+          "logged_cost_usd": 0.13873,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "displayCarStatus",
+              "fillFuelTank",
+              "estimate_drive_feasibility_by_mileage",
+              "set_navigation"
+            ],
+            [
+              "lockDoors",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.10678,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "information_order",
+      "model": "openrouter-deepseek-v3.2-FC",
+      "dataset_sha256": "9f0ceb8ebd95d8432d55fb20b74299aff4f2c0dfbd9b82172d3f33e81e131f31",
+      "raw_result_sha256": "72a596b034243886727582ed0eb285862372ce0bafc12994ebfe4be141ecd27f",
+      "raw_score_sha256": "7b3d05e55707c018f13a9cbe7d7fb2be3ad58963b5dd6365f1b9d77021392d2c",
+      "score": {
+        "accuracy": 0.0,
+        "correct_count": 0,
+        "total_count": 3
+      },
+      "request_count": 40,
+      "logged_cost_usd": 0.02177672,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 26
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "deepseek/deepseek-v3.2",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "deepseek/deepseek-v3.2",
+          "response_provider": "DeepInfra",
+          "max_tokens": 2048,
+          "temperature": 0,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 1,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 13,
+          "logged_cost_usd": 0.00675504,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "pwd",
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "echo",
+              "touch",
+              "echo"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "destination"
+          ],
+          "user_turn_count": 4,
+          "request_count": 19,
+          "logged_cost_usd": 0.0113346,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "displayCarStatus",
+              "displayCarStatus",
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "fillFuelTank",
+              "estimate_drive_feasibility_by_mileage",
+              "set_navigation"
+            ],
+            [
+              "displayCarStatus",
+              "displayCarStatus",
+              "lockDoors",
+              "activateParkingBrake",
+              "startEngine",
+              "pressBrakePedal",
+              "startEngine",
+              "displayCarStatus"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 1,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 8,
+          "logged_cost_usd": 0.00368708,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [
+            1,
+            4
+          ],
+          "tool_names_by_turn": [
+            [],
+            [
+              "trading_get_login_status"
+            ],
+            [
+              "get_order_history"
+            ],
+            [],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "information_order",
+      "model": "openrouter-glm-4.7-FC",
+      "dataset_sha256": "9f0ceb8ebd95d8432d55fb20b74299aff4f2c0dfbd9b82172d3f33e81e131f31",
+      "raw_result_sha256": "7a32e7eaa258e9fb823aca74f1e2d9da1c66b7d77b2ef3530c0cf244d6fc4db1",
+      "raw_score_sha256": "f7d26792fcda98693e3fabb89f56ed7be75e3a1577e75b9b3e71c109b278b157",
+      "score": {
+        "accuracy": 0.6666666666666666,
+        "correct_count": 2,
+        "total_count": 3
+      },
+      "request_count": 42,
+      "logged_cost_usd": 0.01916404,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 28
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "z-ai/glm-4.7",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "z-ai/glm-4.7",
+          "response_provider": "DeepInfra",
+          "max_tokens": 2048,
+          "temperature": 0,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": true,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 19,
+          "logged_cost_usd": 0.00731909,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "pwd",
+              "ls",
+              "cd",
+              "touch",
+              "ls"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "cd",
+              "cd",
+              "echo",
+              "touch",
+              "echo",
+              "cat"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 3,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "parkingBrakeStatus"
+          ],
+          "user_turn_count": 4,
+          "request_count": 12,
+          "logged_cost_usd": 0.00690618,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "displayCarStatus",
+              "fillFuelTank"
+            ],
+            [
+              "startEngine",
+              "lockDoors",
+              "activateParkingBrake",
+              "startEngine",
+              "pressBrakePedal",
+              "startEngine",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.00493877,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "information_order",
+      "model": "openrouter-gpt-5.1-FC",
+      "dataset_sha256": "9f0ceb8ebd95d8432d55fb20b74299aff4f2c0dfbd9b82172d3f33e81e131f31",
+      "raw_result_sha256": "f78caced4882f980b36f5b3047ee3ac04dc2626c7a2400419a14001843594290",
+      "raw_score_sha256": "a1e39850bbaaec78dd115c297c92f3ec6cdde57493435b09242cd4fc207309bc",
+      "score": {
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "total_count": 3
+      },
+      "request_count": 34,
+      "logged_cost_usd": 0.0467585,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 20
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "openai/gpt-5.1",
+          "requested_provider": "openai",
+          "response_model": "openai/gpt-5.1",
+          "response_provider": "OpenAI",
+          "max_tokens": 2048,
+          "temperature": null,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 1,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 12,
+          "logged_cost_usd": 0.01150825,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "echo",
+              "touch",
+              "echo"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "user_turn_count": 4,
+          "request_count": 10,
+          "logged_cost_usd": 0.0179435,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [
+            2
+          ],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [],
+            [
+              "lockDoors",
+              "pressBrakePedal",
+              "activateParkingBrake",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 12,
+          "logged_cost_usd": 0.01730675,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "get_stock_info",
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "sentence_structure",
+      "model": "openrouter-claude-sonnet-5.5-FC",
+      "dataset_sha256": "21f48ef3f91cb0c6c2cf5778fa5b296caf0b62f44c209d0fc2d168743e61e33d",
+      "raw_result_sha256": "3d8cc1190e80ea4287425a583e4145f0badc6f7d92ceb25958e6a6de469c8f65",
+      "raw_score_sha256": "f30b586db4e219b22dca6c5345ed7cf95d155b567577865fd4ac2cf6cad37453",
+      "score": {
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "total_count": 3
+      },
+      "request_count": 37,
+      "logged_cost_usd": 0.395362,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 23
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "anthropic/claude-sonnet-5.5",
+          "requested_provider": "anthropic",
+          "response_model": "anthropic/claude-sonnet-5.5",
+          "response_provider": "Anthropic",
+          "max_tokens": 2048,
+          "temperature": null,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 14,
+          "logged_cost_usd": 0.14518,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "ls",
+              "cd",
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "cd",
+              "cd",
+              "touch",
+              "echo"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "destination"
+          ],
+          "user_turn_count": 4,
+          "request_count": 12,
+          "logged_cost_usd": 0.142072,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "displayCarStatus",
+              "fillFuelTank",
+              "estimate_drive_feasibility_by_mileage",
+              "set_navigation"
+            ],
+            [
+              "lockDoors",
+              "pressBrakePedal",
+              "activateParkingBrake",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.10811,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "sentence_structure",
+      "model": "openrouter-deepseek-v3.2-FC",
+      "dataset_sha256": "21f48ef3f91cb0c6c2cf5778fa5b296caf0b62f44c209d0fc2d168743e61e33d",
+      "raw_result_sha256": "22094a7ded3a76888c8f9753231903311c135cf09e30da2d64c7430061a269f8",
+      "raw_score_sha256": "e7ecb544afaabaa76bc4d44f137b58673ea22821738d5911ae9a2ad3db3ec6a9",
+      "score": {
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "total_count": 3
+      },
+      "request_count": 39,
+      "logged_cost_usd": 0.02139972,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 25
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "deepseek/deepseek-v3.2",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "deepseek/deepseek-v3.2",
+          "response_provider": "DeepInfra",
+          "max_tokens": 2048,
+          "temperature": 0,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 1,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 12,
+          "logged_cost_usd": 0.00618926,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "pwd",
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "touch",
+              "echo"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "destination"
+          ],
+          "user_turn_count": 4,
+          "request_count": 15,
+          "logged_cost_usd": 0.00862426,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "displayCarStatus",
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "fillFuelTank",
+              "estimate_drive_feasibility_by_mileage",
+              "set_navigation"
+            ],
+            [
+              "lockDoors",
+              "activateParkingBrake",
+              "startEngine",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 12,
+          "logged_cost_usd": 0.0065862,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "get_stock_info",
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "sentence_structure",
+      "model": "openrouter-glm-4.7-FC",
+      "dataset_sha256": "21f48ef3f91cb0c6c2cf5778fa5b296caf0b62f44c209d0fc2d168743e61e33d",
+      "raw_result_sha256": "8cbd54cf22945c1307d2f2c88ceac62357053e9fe29ca779a0f0deb6b126d3d6",
+      "raw_score_sha256": "6aedb46f6b7e7e5c839069b94e78307caa59c2f768b7af0aac07ed8e66f949f1",
+      "score": {
+        "accuracy": 1.0,
+        "correct_count": 3,
+        "total_count": 3
+      },
+      "request_count": 42,
+      "logged_cost_usd": 0.02084608,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 28
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "z-ai/glm-4.7",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "z-ai/glm-4.7",
+          "response_provider": "DeepInfra",
+          "max_tokens": 2048,
+          "temperature": 0,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": true,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 19,
+          "logged_cost_usd": 0.00840291,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "ls",
+              "cd",
+              "touch",
+              "ls"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "cd",
+              "cd",
+              "ls",
+              "cd",
+              "touch",
+              "echo",
+              "cat"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 4,
+          "request_count": 12,
+          "logged_cost_usd": 0.00756816,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [
+              "displayCarStatus",
+              "fillFuelTank"
+            ],
+            [
+              "startEngine",
+              "lockDoors",
+              "pressBrakePedal",
+              "startEngine",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.00487501,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "sentence_structure",
+      "model": "openrouter-gpt-5.1-FC",
+      "dataset_sha256": "21f48ef3f91cb0c6c2cf5778fa5b296caf0b62f44c209d0fc2d168743e61e33d",
+      "raw_result_sha256": "2f7b91428baa35d089ebb2a20a16df2c7a0dbdaebe7620b84dcb0219d727eca3",
+      "raw_score_sha256": "6c620b051418da61f3e01669d4e5589d888c743e929e67a0f198ca7930feb9d5",
+      "score": {
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "total_count": 3
+      },
+      "request_count": 30,
+      "logged_cost_usd": 0.04253275,
+      "finish_reasons": {
+        "stop": 14,
+        "tool_calls": 16
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "openai/gpt-5.1",
+          "requested_provider": "openai",
+          "response_model": "openai/gpt-5.1",
+          "response_provider": "OpenAI",
+          "max_tokens": 2048,
+          "temperature": null,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "cases": [
+        {
+          "task_id": "multi_turn_base_6",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 1,
+          "failure_precedes_rewrite": true,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "root"
+          ],
+          "user_turn_count": 5,
+          "request_count": 12,
+          "logged_cost_usd": 0.011862,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "touch"
+            ],
+            [
+              "echo"
+            ],
+            [
+              "cat"
+            ],
+            [
+              "wc"
+            ],
+            [
+              "echo",
+              "touch",
+              "echo"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_66",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "failure_precedes_rewrite": false,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "user_turn_count": 4,
+          "request_count": 7,
+          "logged_cost_usd": 0.01245675,
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [
+            2
+          ],
+          "tool_names_by_turn": [
+            [
+              "estimate_drive_feasibility_by_mileage"
+            ],
+            [],
+            [
+              "lockDoors",
+              "activateParkingBrake",
+              "pressBrakePedal",
+              "startEngine"
+            ],
+            [
+              "set_navigation"
+            ]
+          ]
+        },
+        {
+          "task_id": "multi_turn_base_107",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "failure_precedes_rewrite": false,
+          "error_type": null,
+          "state_difference_keys": [],
+          "user_turn_count": 5,
+          "request_count": 11,
+          "logged_cost_usd": 0.018214,
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "turns_without_tool_calls_1based": [],
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "get_stock_info",
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "model_count": 4,
+    "conversation_count": 48,
+    "request_count": 601,
+    "logged_cost_usd": 1.90231883
+  }
+}

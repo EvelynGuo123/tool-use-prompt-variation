@@ -1,0 +1,82 @@
+build
+dist
+*.egg-info
+**/__pycache__/
+*.log
+**/*.lic
+.vscode
+.idea
+.env
+.editorconfig
+.DS_Store
+**/*.pyc
+goex/exec_engine/checkpoints/
+goex/exec_engine/credentials/*
+!goex/exec_engine/credentials/credentials_utils.py
+!goex/exec_engine/credentials/supported.txt
+goex/docker/*/requirements.txt
+goex/docker/misc/images.json
+
+################## Berkley Function Call Leaderboard ##########################
+
+# Ignore runtime output except the archived r1 pilot results and manifests.
+berkeley-function-call-leaderboard/result/*
+!berkeley-function-call-leaderboard/result/prompt_pilot/
+berkeley-function-call-leaderboard/result/prompt_pilot/*
+!berkeley-function-call-leaderboard/result/prompt_pilot/r1/
+berkeley-function-call-leaderboard/result/prompt_pilot/r1/**
+!berkeley-function-call-leaderboard/result/prompt_pilot/r1/*/
+!berkeley-function-call-leaderboard/result/prompt_pilot/r1/*/*/
+!berkeley-function-call-leaderboard/result/prompt_pilot/r1/*/*/pilot_run.json
+!berkeley-function-call-leaderboard/result/prompt_pilot/r1/*/*/multi_turn/
+!berkeley-function-call-leaderboard/result/prompt_pilot/r1/*/*/multi_turn/BFCL_v4_multi_turn_base_result.json
+
+# Archive only the matching official r1 score JSONs; keep future scores local.
+berkeley-function-call-leaderboard/score/*
+!berkeley-function-call-leaderboard/score/prompt_pilot/
+berkeley-function-call-leaderboard/score/prompt_pilot/*
+!berkeley-function-call-leaderboard/score/prompt_pilot/r1/
+berkeley-function-call-leaderboard/score/prompt_pilot/r1/**
+!berkeley-function-call-leaderboard/score/prompt_pilot/r1/*/
+!berkeley-function-call-leaderboard/score/prompt_pilot/r1/*/*/
+!berkeley-function-call-leaderboard/score/prompt_pilot/r1/*/*/multi_turn/
+!berkeley-function-call-leaderboard/score/prompt_pilot/r1/*/*/multi_turn/BFCL_v4_multi_turn_base_score.json
+
+# Ignore environment variables
+berkeley-function-call-leaderboard/.env
+!berkeley-function-call-leaderboard/bfcl_eval/.env.example
+
+# Ignore config file for generating test cases
+berkeley-function-call-leaderboard/test_case_ids_to_generate.json
+!berkeley-function-call-leaderboard/bfcl_eval/test_case_ids_to_generate.json.example
+
+# Ignore multi turn ground truth conversation log
+berkeley-function-call-leaderboard/bfcl_eval/scripts/ground_truth_conversation/
+
+# Ignore lock files
+berkeley-function-call-leaderboard/**/*.lock
+
+.direnv/
+.venv
+
+# Ignore the wandb cache:
+**/wandb/
+
+# Local secrets and machine-specific configuration.
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.p12
+*.pfx
+
+# Local notes, generated explanations, and runtime caches.
+.local/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+berkeley-function-call-leaderboard/.file_locks/
+berkeley-function-call-leaderboard/OPENROUTER.md
+berkeley-function-call-leaderboard/experiments/prompt_pilot/README.md

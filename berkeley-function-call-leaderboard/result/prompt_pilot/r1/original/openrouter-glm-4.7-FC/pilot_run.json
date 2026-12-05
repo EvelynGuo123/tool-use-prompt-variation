@@ -1,0 +1,16 @@
+{
+  "pilot_sha256": "8e08eee43ca7362a372db33e94282f4bee53928344fdd161803719d7ddc981ca",
+  "variant": "original",
+  "dataset_sha256": "ed12102d438f08d527cd323a56cfacb2bf905977173d9b38ebeadf2e05f3b687",
+  "model": "openrouter-glm-4.7-FC",
+  "task_ids": [
+    "multi_turn_base_6",
+    "multi_turn_base_66",
+    "multi_turn_base_107"
+  ],
+  "temperature": 0,
+  "max_tokens": "2048",
+  "reasoning_enabled": "false",
+  "reasoning_effort": "low",
+  "provider_overrides": "{}"
+}

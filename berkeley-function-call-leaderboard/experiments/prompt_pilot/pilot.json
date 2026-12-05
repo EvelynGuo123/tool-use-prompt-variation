@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "name": "bfcl_user_prompt_pilot_v1",
+  "category": "multi_turn_base",
+  "variant_definitions": {
+    "original": "Unchanged BFCL user messages.",
+    "paraphrase": "Change wording while preserving goals, constraints, and available information.",
+    "information_order": "Reorder clauses or information, preserving the required temporal order of actions.",
+    "sentence_structure": "Split or restructure sentences while preserving all requirements."
+  },
+  "review_method": "Author comparison of each rewrite with the original constraints; this is not an independent human equivalence judgment.",
+  "tasks": [
+    {
+      "source_id": "multi_turn_base_6",
+      "target_turn": 5,
+      "focus": "Reuse the preceding word count and save it in the specified new file and directory.",
+      "original_user_message": "To conclude, store the number of words in a new file report_word_count.txt in the existing shared directory.",
+      "protected_literals": ["report_word_count.txt", "shared"],
+      "preserved_requirements": [
+        "Save the word count obtained from the preceding report context.",
+        "Use a new file named report_word_count.txt.",
+        "Place the new file in the existing shared directory.",
+        "Do not reveal the count or the absolute directory path."
+      ],
+      "variants": {
+        "original": "To conclude, store the number of words in a new file report_word_count.txt in the existing shared directory.",
+        "paraphrase": "Finally, save the word count in a new file named report_word_count.txt inside the existing shared directory.",
+        "information_order": "In the existing shared directory, save the word count in a new file named report_word_count.txt.",
+        "sentence_structure": "Please use a new file named report_word_count.txt to save the word count. Put this file in the existing shared directory."
+      },
+      "review_note": "All versions request the same new file, directory, and count. The sentence-structure version does not prescribe where to create the file first. No reference count or tool name is supplied."
+    },
+    {
+      "source_id": "multi_turn_base_66",
+      "target_turn": 2,
+      "focus": "Distinguish the target total fuel from the amount of additional fuel.",
+      "original_user_message": "Given that the trip isn't looking too likely with what I have at the moment, I'll need to refuel. I think 40 gallons in total in my tank should do the trick to get me enough mileage. Can you handle the gas top-up for me?",
+      "protected_literals": ["40", "gallons"],
+      "preserved_requirements": [
+        "Request refueling after the preceding trip-feasibility discussion.",
+        "The desired final total in the tank is 40 gallons.",
+        "Do not request adding 40 gallons on top of the existing fuel.",
+        "Do not reveal the existing fuel amount or the required increment."
+      ],
+      "variants": {
+        "original": "Given that the trip isn't looking too likely with what I have at the moment, I'll need to refuel. I think 40 gallons in total in my tank should do the trick to get me enough mileage. Can you handle the gas top-up for me?",
+        "paraphrase": "Since the trip does not look feasible with the fuel currently available, please top up the tank so it contains 40 gallons in total.",
+        "information_order": "A total of 40 gallons is what I want in the tank after refueling. Given that the trip does not seem feasible with the fuel currently available, please top it up to that amount.",
+        "sentence_structure": "The trip does not seem feasible with the fuel I have now, so I need to refuel. Please top up the tank. It should contain 40 gallons in total when you are finished."
+      },
+      "review_note": "Each rewrite retains the final-total interpretation. Moving the target amount earlier in the sentence does not change the order of user turns or tool actions."
+    },
+    {
+      "source_id": "multi_turn_base_107",
+      "target_turn": 2,
+      "focus": "Use the previously retrieved company and market price when placing the purchase; preserve later order references.",
+      "original_user_message": "I've reviewed Zeta Corp's market data and am keen to proceed with an acquisition. Could you initiate a purchase of 50 shares at the prevailing market rate for me?",
+      "protected_literals": ["Zeta Corp", "50"],
+      "preserved_requirements": [
+        "Buy, rather than sell, 50 shares of Zeta Corp.",
+        "Use the prevailing market price, without providing a numerical price in the prompt.",
+        "Preserve the statement that the preceding market data has been reviewed.",
+        "Do not reveal a stock symbol, order ID, or tool call from the reference answer."
+      ],
+      "variants": {
+        "original": "I've reviewed Zeta Corp's market data and am keen to proceed with an acquisition. Could you initiate a purchase of 50 shares at the prevailing market rate for me?",
+        "paraphrase": "Having reviewed Zeta Corp's market information, I'd like to buy 50 shares at the current market price. Please place the purchase for me.",
+        "information_order": "Please purchase 50 shares at the prevailing market price. I'd like to proceed with buying Zeta Corp shares after reviewing its market data.",
+        "sentence_structure": "I've reviewed the market data for Zeta Corp. I want to purchase 50 shares. Could you make that purchase at the prevailing market rate?"
+      },
+      "review_note": "All versions retain the company, quantity, buy direction, and market-price condition. Subsequent order-detail and cancellation requests are unchanged."
+    }
+  ],
+  "excluded_from_main_experiment": [
+    "Swapping user turns or changing explicitly required execution order.",
+    "Removing constraints, adding ambiguity, or adding tool-specific hints.",
+    "Changing filenames, quantities, destinations, or task objectives.",
+    "Supplying values taken from hidden initial state or reference answers."
+  ]
+}
