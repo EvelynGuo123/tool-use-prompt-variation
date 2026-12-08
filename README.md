@@ -4,6 +4,8 @@ This project studies how equivalent user requests affect an LLM's tool use in mu
 
 The current pilot contains **3 tasks × 4 prompt versions × 4 models = 48 complete conversations**, with one run per condition. The repository includes the code, all four prompt versions, a compact results summary, and the original `r1` inference logs, run manifests, and official score files.
 
+The [seven-task extension](#7-seven-task-extension) adds 112 evaluated conversations across seven additional tasks.
+
 BFCL's file, vehicle, and trading tools operate on simulated state. Model generation makes paid OpenRouter requests.
 
 ## 1. Environment setup
@@ -113,7 +115,7 @@ Run the offline checks; they use mocked HTTP responses and simulated tools:
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-All 23 tests passed before this handoff. No GPU or locally hosted model is needed for the OpenRouter runs.
+The offline tests cover request handling, prompt invariants, and simulated execution/scoring. No GPU or locally hosted model is needed for the OpenRouter runs.
 
 ### Run one model and version
 
@@ -216,7 +218,43 @@ Both GPT and Claude passed the refueling turn with paraphrase, then failed the n
 
 
 
-## 7. Code map and attribution
+## 7. Seven-task extension
+
+Seven additional BFCL tasks were evaluated with four prompt versions and four models: **112 conversations, one run per condition**. The exact prompts are in [suite.json](berkeley-function-call-leaderboard/experiments/prompt_extension/suite.json) and the adjacent `tasks_<variant>.jsonl` files.
+
+| Focus domain | Task | User turns | Rewritten turn | Changed request |
+| --- | --- | --- | --- | --- |
+| Message operations | `multi_turn_base_138` | 5 | 5 | Retract the specific message sent in the preceding turn |
+| Social posting/retweeting | `multi_turn_base_175` | 2 | 2 | Publish exact content with a hashtag, then retweet the new post |
+| Ticket closure | `multi_turn_base_119` | 4 | 4 | Close the specified outstanding support ticket |
+| Travel cancellation | `multi_turn_base_158` | 3 | 3 | Cancel the flight reservation just created |
+| Budget/conversion | `multi_turn_base_164` | 4 | 2 | Convert a Yuan budget to its US-dollar equivalent and set the limit |
+| Trading | `multi_turn_base_134` | 3 | 2 | Inspect a recent order and cancel it conditionally |
+| File operations | `multi_turn_base_40` | 4 | 2 | Copy a report while retaining the original |
+
+Results for `v2_r1`: [raw outputs and run settings](berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/), [official BFCL scores](berkeley-function-call-leaderboard/score/prompt_extension/v2_r1/), and [per-task diagnostics](berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/summary/).
+
+The primary metric is **official BFCL whole-task accuracy over all seven tasks**, including failures before the rewritten turn. Diagnostics supplement this score without changing its criteria.
+
+| Version | DeepSeek V3.2 | GLM 4.7 | GPT-5.1 | Claude Sonnet 5.5 |
+| --- | --- | --- | --- | --- |
+| Original | 28.6% | 100% | 57.1% | 42.9% |
+| Paraphrase | 28.6% | 100% | 42.9% | 71.4% |
+| Information order | 28.6% | 100% | 42.9% | 71.4% |
+| Sentence structure | 14.3% | 85.7% | 85.7% | 57.1% |
+
+Performance varied across models and prompt conditions. GLM passed 27 of 28 conversations, with its only failure under sentence restructuring. GPT scored highest with sentence restructuring, improving from 4/7 on the original prompts to 6/7, while Claude scored highest with paraphrase and information reordering, increasing from 3/7 to 5/7. DeepSeek remained at 2/7 for three conditions and fell to 1/7 with sentence restructuring. These patterns provide no evidence of a universally beneficial rewrite style. Model comparisons also reflect the specific tasks, providers, and reasoning configurations used in this experiment.
+
+The location of a failure is essential to interpreting these scores. Of the 45 failed conversations, 40 first failed before the rewritten turn, four failed at that turn, and one failed afterward. Each condition regenerated the entire conversation, so earlier model responses and tool interactions could differ even when the earlier user messages were identical. Consequently, a difference in final accuracy can arise before the model encounters the modified request. The official BFCL scores retain all these failures; the additional diagnostics identify where they occurred.
+
+GPT's sentence-structure improvement illustrates this limitation. Its two additional successes over the original condition were tasks 138 and 158. In task 138, the original run failed at turn 4, before the modified deletion request at turn 5: the model declined to send a message claiming that an order was completed while its status remained open. The sentence-structure run sent the requested text and subsequently completed the deletion. In task 158, the original run requested a complete passport number at turn 1, whereas the sentence-structure run used the supplied string for verification; the rewritten cancellation request appeared only at turn 3. Neither improvement can be attributed to the later rewrite.
+
+Claude's order-cancellation results show a closer association with the changed request, together with a semantic confound. In task 134, paraphrase and information reordering led to cancellation of the pending order, while the original and sentence-structure conditions requested clarification. The pending order was a sell order, but the original request referred to shares "purchased." Claude interpreted that wording as identifying a buy order, which was already completed. Some rewrites replaced this phrase with neutral share-count wording, potentially changing the cue used to identify the intended order.
+
+The social-media task provides another example of interpretation affecting execution. In task 175, Claude's original run published the tweet but withheld the retweet because it interpreted Robert's travel account as separate from the supplied "john" account. All three rewrite conditions published and retweeted using the supplied account, while acknowledging the absence of separate credentials. BFCL marked these executions as successful because they matched the reference behavior. The observed difference therefore involves how the model resolves an account ambiguity and chooses between clarification and action, as well as whether it completes the requested tool sequence.
+
+
+## 8. Code map and attribution
 
 | Component | Location under the BFCL directory |
 | --- | --- |
@@ -224,8 +262,9 @@ Both GPT and Claude passed the refueling turn with paraphrase, then failed the n
 | Model registration | `bfcl_eval/constants/model_config.py`, `bfcl_eval/constants/supported_models.py` |
 | Pilot validation and task construction | `bfcl_eval/prompt_pilot.py` |
 | Pilot generation/evaluation CLI | `bfcl_eval/scripts/prompt_pilot.py` |
+| Offline failure-phase diagnostics | `bfcl_eval/prompt_results.py` |
 | Tool documentation | `bfcl_eval/data/multi_turn_func_doc/` |
 | Simulated tool implementations | `bfcl_eval/eval_checker/multi_turn_eval/func_source_code/` |
-| Offline checks | `tests/test_openrouter.py`, `tests/test_prompt_pilot.py` |
+| Offline checks | `tests/test_openrouter.py`, `tests/test_prompt_pilot.py`, `tests/test_prompt_extension.py` |
 
 This repository contains the BFCL portion of [Gorilla](https://github.com/ShishirPatil/gorilla), with project-specific OpenRouter integration and prompt-variation experiments. The original BFCL documentation remains in [the package README](berkeley-function-call-leaderboard/README.md). Retain the upstream [license](LICENSE).

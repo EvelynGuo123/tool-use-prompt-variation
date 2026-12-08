@@ -1,4 +1,4 @@
-"""Plan, generate, or locally score one variant of the prompt pilot per process."""
+"""Plan, generate, score, or summarize one prompt-suite variant per process."""
 
 import argparse
 import hashlib
@@ -35,36 +35,56 @@ def validate_results(results, expected_ids):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=["plan", "prepare", "generate", "evaluate"], default="plan")
+    parser.add_argument("--suite", choices=["pilot", "extension"], default="pilot")
+    parser.add_argument("--stage", choices=["plan", "prepare", "generate", "evaluate", "summarize"], default="plan")
     parser.add_argument("--variant", choices=VARIANTS, default="original")
-    parser.add_argument("--models", choices=MODELS, nargs="+", default=list(MODELS[:2]))
-    parser.add_argument("--run-label", default="r1")
+    parser.add_argument("--models", choices=MODELS, nargs="+")
+    parser.add_argument("--run-label")
     args = parser.parse_args()
+    if args.models is None:
+        args.models = list(MODELS[:2] if args.suite == "pilot" else MODELS)
+    if len(args.models) != len(set(args.models)):
+        parser.error("--models must not contain duplicates")
+    experiment_dir = PILOT_DIR if args.suite == "pilot" else PILOT_DIR.parent / "prompt_extension"
+    source_path = None if args.suite == "pilot" else experiment_dir / "suite.json"
+    pilot, _ = load_pilot(source_path)
+    if args.run_label is None:
+        args.run_label = pilot.get("default_run_label", "r1")
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.run_label):
         parser.error("--run-label must contain only letters, digits, underscores, or hyphens")
-
-    pilot, _ = load_pilot()
-    entries = build_entries(args.variant)
+    entries = build_entries(args.variant, path=source_path)
     dataset_hash = hashlib.sha256(
         json.dumps(entries, sort_keys=True, ensure_ascii=False).encode("utf-8")
     ).hexdigest()
-    result_dir = PILOT_DIR.parents[1] / "result/prompt_pilot" / args.run_label / args.variant
-    score_dir = PILOT_DIR.parents[1] / "score/prompt_pilot" / args.run_label / args.variant
+    namespace = "prompt_" + args.suite
+    result_dir = PILOT_DIR.parents[1] / "result" / namespace / args.run_label / args.variant
+    score_dir = PILOT_DIR.parents[1] / "score" / namespace / args.run_label / args.variant
     plan = {
-        "stage": args.stage, "variant": args.variant, "models": args.models,
+        "stage": args.stage, "suite": args.suite, "variant": args.variant, "models": args.models,
         "task_ids": [entry["id"] for entry in entries],
         "complete_conversations": len(entries) * len(args.models),
         "result_dir": str(result_dir), "score_dir": str(score_dir),
-        "pilot_sha256": pilot_fingerprint(),
+        "pilot_sha256": pilot_fingerprint(source_path),
         "dataset_sha256": dataset_hash,
         "note": "Only generate makes paid API requests. One variant per process isolates simulator state.",
     }
     print(json.dumps(plan, indent=2), flush=True)
     if args.stage == "prepare":
-        export_datasets()
-        print(f"Exported {len(VARIANTS)} datasets to {PILOT_DIR}")
+        export_datasets(source_path)
+        print(f"Exported {len(VARIANTS)} datasets to {experiment_dir}")
         return
     if args.stage == "plan":
+        return
+    if args.stage == "summarize":
+        from bfcl_eval.prompt_results import summarize_results
+        report = summarize_results(
+            result_dir, score_dir, args.models, pilot, args.variant,
+            pilot_fingerprint(source_path), dataset_hash,
+        )
+        summary_path = result_dir.parent / "summary" / f"{args.variant}.json"
+        summary_path.parent.mkdir(parents=True, exist_ok=True)
+        summary_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Saved diagnostics: {summary_path}")
         return
 
     from dotenv import load_dotenv
@@ -73,7 +93,10 @@ def main():
     load_dotenv(DOTENV_PATH, override=True)
 
     if args.stage == "generate":
-        entries = build_entries(args.variant, with_tools=True)
+        entries = build_entries(
+            args.variant, with_tools=True, path=source_path,
+            utf8_inputs=args.suite == "extension",
+        )
         # Standard API inference setup from BFCL's main generation entry point.
         os.environ["TOKENIZERS_PARALLELISM"] = "false"
         os.environ["OMP_NUM_THREADS"] = "1"
@@ -83,7 +106,7 @@ def main():
             folder.mkdir(parents=True, exist_ok=True)
             manifest_path = folder / "pilot_run.json"
             manifest = {
-                "pilot_sha256": pilot_fingerprint(), "variant": args.variant,
+                "pilot_sha256": pilot_fingerprint(source_path), "variant": args.variant,
                 "dataset_sha256": dataset_hash,
                 "model": model, "task_ids": plan["task_ids"], "temperature": 0,
                 "max_tokens": os.getenv("OPENROUTER_MAX_TOKENS") or "2048",
@@ -91,6 +114,9 @@ def main():
                 "reasoning_effort": os.getenv("OPENROUTER_REASONING_EFFORT") or "low",
                 "provider_overrides": os.getenv("OPENROUTER_PROVIDERS") or "{}",
             }
+            if args.suite == "extension":
+                manifest.update(suite="extension", task_text_encoding="utf-8",
+                                protocol="independent_full_conversation")
             if manifest_path.exists():
                 previous = json.loads(manifest_path.read_text(encoding="utf-8"))
                 if previous != manifest:
@@ -118,7 +144,7 @@ def main():
     for model in args.models:
         folder = result_dir / model
         manifest = json.loads((folder / "pilot_run.json").read_text(encoding="utf-8"))
-        if (manifest["pilot_sha256"] != pilot_fingerprint()
+        if (manifest["pilot_sha256"] != pilot_fingerprint(source_path)
                 or manifest["variant"] != args.variant
                 or manifest["dataset_sha256"] != dataset_hash):
             raise ValueError("Results belong to a different pilot revision/variant.")

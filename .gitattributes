@@ -1,0 +1,7 @@
+*.sh text eol=lf
+
+# Preserve extension input fingerprints and archived output bytes across platforms.
+berkeley-function-call-leaderboard/experiments/prompt_extension/**/*.json -text
+berkeley-function-call-leaderboard/experiments/prompt_extension/**/*.jsonl -text
+berkeley-function-call-leaderboard/result/prompt_extension/**/*.json -text
+berkeley-function-call-leaderboard/score/prompt_extension/**/*.json -text

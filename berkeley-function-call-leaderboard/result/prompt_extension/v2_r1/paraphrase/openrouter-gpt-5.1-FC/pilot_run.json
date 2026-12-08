@@ -1,0 +1,23 @@
+{
+  "pilot_sha256": "05bd7d98668130696f33d0a80910c3d69660458156d912bf5f67302dd8d4dd69",
+  "variant": "paraphrase",
+  "dataset_sha256": "8c61b603cdd1fd98f7dd59ee6c487e9d12f7988188bd3acdf9cbdbccbede97d8",
+  "model": "openrouter-gpt-5.1-FC",
+  "task_ids": [
+    "multi_turn_base_138",
+    "multi_turn_base_175",
+    "multi_turn_base_119",
+    "multi_turn_base_158",
+    "multi_turn_base_164",
+    "multi_turn_base_134",
+    "multi_turn_base_40"
+  ],
+  "temperature": 0,
+  "max_tokens": "2048",
+  "reasoning_enabled": "false",
+  "reasoning_effort": "low",
+  "provider_overrides": "{}",
+  "suite": "extension",
+  "task_text_encoding": "utf-8",
+  "protocol": "independent_full_conversation"
+}

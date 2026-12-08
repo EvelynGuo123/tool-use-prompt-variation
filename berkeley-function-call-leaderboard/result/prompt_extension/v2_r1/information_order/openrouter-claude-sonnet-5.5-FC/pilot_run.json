@@ -1,0 +1,23 @@
+{
+  "pilot_sha256": "05bd7d98668130696f33d0a80910c3d69660458156d912bf5f67302dd8d4dd69",
+  "variant": "information_order",
+  "dataset_sha256": "1be2a5801d4647aeabfef1733634065ebb9e321cdfb453da9b71ed224ec20af4",
+  "model": "openrouter-claude-sonnet-5.5-FC",
+  "task_ids": [
+    "multi_turn_base_138",
+    "multi_turn_base_175",
+    "multi_turn_base_119",
+    "multi_turn_base_158",
+    "multi_turn_base_164",
+    "multi_turn_base_134",
+    "multi_turn_base_40"
+  ],
+  "temperature": 0,
+  "max_tokens": "2048",
+  "reasoning_enabled": "false",
+  "reasoning_effort": "low",
+  "provider_overrides": "{}",
+  "suite": "extension",
+  "task_text_encoding": "utf-8",
+  "protocol": "independent_full_conversation"
+}

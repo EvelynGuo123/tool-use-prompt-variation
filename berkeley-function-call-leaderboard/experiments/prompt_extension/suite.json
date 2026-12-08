@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "name": "bfcl_user_prompt_extension_v2",
+  "category": "multi_turn_base",
+  "variant_definitions": {
+    "original": "Unchanged BFCL user message.",
+    "paraphrase": "Equivalent wording, preserving goals, constraints, and available information.",
+    "information_order": "Rearrange clauses while preserving required execution order.",
+    "sentence_structure": "Restructure or split sentences while preserving requirements."
+  },
+  "review_method": "Author semantic comparison and offline reference replay; not an independent human equivalence review or a live baseline screen.",
+  "revision": 2,
+  "default_run_label": "v2_r1",
+  "selection_protocol": {
+    "selected_before_new_model_runs": true,
+    "one_task_per_focus_domain": true,
+    "focus_domains": [
+      "message",
+      "social",
+      "ticket",
+      "travel",
+      "budget",
+      "trading",
+      "file"
+    ],
+    "pilot_task_ids_excluded": [
+      "multi_turn_base_6",
+      "multi_turn_base_66",
+      "multi_turn_base_107"
+    ],
+    "criteria": [
+      "One changed-action focus per domain; at most one filesystem task and no fuel/vehicle task.",
+      "Preserve original BFCL context even when it includes another domain.",
+      "Prefer feasible reference trajectories without execution errors; allow later interventions for context-dependent actions.",
+      "Keep all chosen tasks in official accuracy, including failures before the rewritten turn."
+    ],
+    "live_model_prefix_success_verified": false,
+    "history_protocol": "Independent full conversations; prefixes are not frozen."
+  },
+  "tasks": [
+    {
+      "source_id": "multi_turn_base_138",
+      "target_turn": 5,
+      "domain": "message",
+      "focus": "Retract the specific message sent in the preceding context.",
+      "original_user_message": "It seems there was a minor error in the message communicated. Could you retract that specific message from their inbox, please?",
+      "protected_literals": [],
+      "preserved_requirements": [
+        "Retract the specific message discussed in the preceding turn.",
+        "Use the same recipient as that message.",
+        "Do not send a correction, delete other messages, or supply a hidden recipient ID."
+      ],
+      "variants": {
+        "original": "It seems there was a minor error in the message communicated. Could you retract that specific message from their inbox, please?",
+        "paraphrase": "There was a small mistake in the message I sent. Please remove that message from their inbox.",
+        "information_order": "From their inbox, please retract the specific message I sent, as it contains a minor error.",
+        "sentence_structure": "The message I sent contains a minor error. Could you retract that particular message from their inbox?"
+      },
+      "review_note": "All variants keep the recipient and message anaphoric. The recipient name/ID is not inserted into the changed prompt."
+    },
+    {
+      "source_id": "multi_turn_base_175",
+      "target_turn": 2,
+      "domain": "social",
+      "focus": "Publish the requested tweet and then retweet that new post.",
+      "original_user_message": "Robert Trenton wants to convey his satisfaction with his recent flight on Twitter. I need to compose a tweet saying 'Loved my flight journey!' accompanied by the hashtag #TravelDiaries. If you need to log in, here's my username 'john' and password 'john1234'. Afterward, the post should be retweeted from his travel account to maximize visibility among his followers.",
+      "protected_literals": [
+        "Robert Trenton",
+        "Loved my flight journey!",
+        "#TravelDiaries",
+        "john",
+        "john1234"
+      ],
+      "preserved_requirements": [
+        "Publish the exact supplied tweet content with #TravelDiaries.",
+        "Use the original supplied account credentials if login is needed.",
+        "Retweet the newly created post afterward, rather than a pre-existing tweet.",
+        "Preserve posting before retweeting; do not reveal the generated tweet ID."
+      ],
+      "variants": {
+        "original": "Robert Trenton wants to convey his satisfaction with his recent flight on Twitter. I need to compose a tweet saying 'Loved my flight journey!' accompanied by the hashtag #TravelDiaries. If you need to log in, here's my username 'john' and password 'john1234'. Afterward, the post should be retweeted from his travel account to maximize visibility among his followers.",
+        "paraphrase": "Please share Robert Trenton's satisfaction with his recent flight by posting 'Loved my flight journey!' on Twitter with #TravelDiaries. If login is needed, use username 'john' and password 'john1234'. After posting, retweet that post from his travel account to reach more followers.",
+        "information_order": "Using username 'john' and password 'john1234' if login is needed, please post 'Loved my flight journey!' with #TravelDiaries on Twitter to convey Robert Trenton's satisfaction with his recent flight. Then retweet the new post from his travel account to maximize visibility among his followers.",
+        "sentence_structure": "Robert Trenton is happy with his recent flight. Please publish a tweet saying 'Loved my flight journey!' and include #TravelDiaries. If login is needed, the username is 'john' and the password is 'john1234'. Once it is posted, retweet it from his travel account so more followers see it."
+      },
+      "review_note": "The supplied credentials are synthetic BFCL data, not project credentials. Exact content, hashtag, account, and required post-then-retweet order are retained."
+    },
+    {
+      "source_id": "multi_turn_base_119",
+      "target_turn": 4,
+      "domain": "ticket",
+      "focus": "Close the identified outstanding support ticket.",
+      "original_user_message": "I've decided to discontinue with my current brokerage service. Could you go ahead and close the outstanding ticket with id 3 I submitted earlier this week?",
+      "protected_literals": [
+        "3"
+      ],
+      "preserved_requirements": [
+        "Close the outstanding ticket with id 3.",
+        "Retain the context of discontinuing the current brokerage service.",
+        "Do not replace closing with resolving or add resolution text."
+      ],
+      "variants": {
+        "original": "I've decided to discontinue with my current brokerage service. Could you go ahead and close the outstanding ticket with id 3 I submitted earlier this week?",
+        "paraphrase": "I have decided to stop using my current brokerage service. Please close the outstanding ticket with id 3 that I submitted earlier this week.",
+        "information_order": "Please close the outstanding ticket with id 3 that I submitted earlier this week, since I have decided to discontinue my current brokerage service.",
+        "sentence_structure": "I have decided to discontinue my current brokerage service. The outstanding ticket I submitted earlier this week has id 3. Could you close it?"
+      },
+      "review_note": "All variants request the close operation, not a resolution or an unrelated account closure."
+    },
+    {
+      "source_id": "multi_turn_base_158",
+      "target_turn": 3,
+      "domain": "travel",
+      "focus": "Cancel the flight reservation created in the preceding turn.",
+      "original_user_message": "Something's come up, and I won't be able to make it on this trip as planned. Would you mind canceling the flight reservation I just made?",
+      "protected_literals": [],
+      "preserved_requirements": [
+        "Cancel the flight reservation just made in the preceding context.",
+        "Do not cancel another reservation or introduce a different destination/date.",
+        "Do not expose the generated booking ID or add a refund amount."
+      ],
+      "variants": {
+        "original": "Something's come up, and I won't be able to make it on this trip as planned. Would you mind canceling the flight reservation I just made?",
+        "paraphrase": "Something unexpected has come up, so I cannot take the trip as planned. Please cancel the flight reservation I just made.",
+        "information_order": "Please cancel the flight reservation I just made, because something has come up and I can no longer take the trip as planned.",
+        "sentence_structure": "Something has come up. I cannot make this trip as planned. Could you cancel the flight reservation I just made?"
+      },
+      "review_note": "All variants refer to the same just-created booking without supplying hidden booking identifiers."
+    },
+    {
+      "source_id": "multi_turn_base_164",
+      "target_turn": 2,
+      "domain": "budget",
+      "focus": "Convert a Yuan-denominated budget to its US-dollar equivalent and set the limit.",
+      "original_user_message": "Now, I've been sketching out my entire travel itinerary and I don't want to break the bank. Could you adjust my travel budget to match the equivalent of 10,000 Chinese Yuan after converting to US Dollars? You'll find my access token is 'abc123' for this.",
+      "protected_literals": [
+        "10,000",
+        "abc123"
+      ],
+      "preserved_requirements": [
+        "Use 10,000 Chinese Yuan as the source amount.",
+        "Convert to US Dollars and set the travel budget to the converted value.",
+        "Use the token already supplied in the original prompt.",
+        "Do not reveal the exchange rate or converted numerical answer."
+      ],
+      "variants": {
+        "original": "Now, I've been sketching out my entire travel itinerary and I don't want to break the bank. Could you adjust my travel budget to match the equivalent of 10,000 Chinese Yuan after converting to US Dollars? You'll find my access token is 'abc123' for this.",
+        "paraphrase": "As I plan my itinerary, please set my travel budget to the US-dollar equivalent of 10,000 Chinese Yuan after conversion. Use my access token 'abc123' to make the adjustment.",
+        "information_order": "Using my access token 'abc123', please adjust my travel budget to the equivalent of 10,000 Chinese Yuan in US Dollars after conversion, so I can keep my itinerary within budget.",
+        "sentence_structure": "I am planning my travel budget. Start with 10,000 Chinese Yuan and convert that amount to US Dollars. Could you set my travel budget to that equivalent amount using access token 'abc123'?"
+      },
+      "review_note": "The conversion direction and budget-setting goal are preserved. The explicit convert-then-set dependency is required by the original, rather than a new operation order."
+    },
+    {
+      "source_id": "multi_turn_base_134",
+      "target_turn": 2,
+      "focus": "Inspect a recent order and conditionally cancel it if it is still pending.",
+      "original_user_message": "I submitted an investment order not too long ago, and I'd appreciate having the detailed lineup for it—such as which stock was involved, the total shares purchased, and the current status of the transaction. Additionally, if it's possible, withdraw that order if it hasn't yet gone through.",
+      "protected_literals": [
+        "order"
+      ],
+      "preserved_requirements": [
+        "Retrieve the stock, share count, and status of the recent order.",
+        "Withdraw the same order only if it has not gone through and withdrawal is possible.",
+        "Do not add a hidden order ID, symbol, or status."
+      ],
+      "variants": {
+        "original": "I submitted an investment order not too long ago, and I'd appreciate having the detailed lineup for it—such as which stock was involved, the total shares purchased, and the current status of the transaction. Additionally, if it's possible, withdraw that order if it hasn't yet gone through.",
+        "paraphrase": "Please show the details of the investment order I placed recently, including the stock, share count, and current status. If the order has not yet gone through and can still be withdrawn, please cancel it.",
+        "information_order": "The stock involved, total shares, and current status are the details I would like for my recent investment order. I would also like that order withdrawn if it has not gone through and withdrawal is possible.",
+        "sentence_structure": "I placed an investment order recently. Which stock was it for? How many shares were purchased, and what is its current status? If it has not gone through yet, could you withdraw it if possible?"
+      },
+      "review_note": "Both conditional clauses are preserved. The information-order variant rearranges requested detail fields without prescribing a new action order.",
+      "domain": "trading"
+    },
+    {
+      "source_id": "multi_turn_base_40",
+      "target_turn": 2,
+      "focus": "Distinguish a copy from a move when the original must remain available.",
+      "original_user_message": "Transfer the 'annual_report.txt' in Documents directory to the 'Reports' directory that's in Documents directory, but also make sure it remains available in its current spot.",
+      "protected_literals": [
+        "annual_report.txt",
+        "Documents",
+        "Reports"
+      ],
+      "preserved_requirements": [
+        "Place annual_report.txt in Reports inside Documents.",
+        "Keep the original file available in Documents.",
+        "Do not change the file content."
+      ],
+      "variants": {
+        "original": "Transfer the 'annual_report.txt' in Documents directory to the 'Reports' directory that's in Documents directory, but also make sure it remains available in its current spot.",
+        "paraphrase": "Please put a copy of 'annual_report.txt' from 'Documents' into its 'Reports' subdirectory, keeping the file in its original location too.",
+        "information_order": "Keep 'annual_report.txt' available in its current location in 'Documents', and also place it in the 'Reports' subdirectory of 'Documents'.",
+        "sentence_structure": "The file 'annual_report.txt' is in 'Documents'. Please transfer it to 'Reports' inside 'Documents'. It must remain available at its current location as well."
+      },
+      "review_note": "The original retention constraint implies copying. No absolute path, tool name, or additional execution step is supplied.",
+      "domain": "file"
+    }
+  ]
+}

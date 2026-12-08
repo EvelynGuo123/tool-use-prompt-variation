@@ -19,7 +19,7 @@ goex/docker/misc/images.json
 
 ################## Berkley Function Call Leaderboard ##########################
 
-# Ignore runtime output except the archived r1 pilot results and manifests.
+# Ignore runtime output except the explicitly archived runs below.
 berkeley-function-call-leaderboard/result/*
 !berkeley-function-call-leaderboard/result/prompt_pilot/
 berkeley-function-call-leaderboard/result/prompt_pilot/*
@@ -31,7 +31,7 @@ berkeley-function-call-leaderboard/result/prompt_pilot/r1/**
 !berkeley-function-call-leaderboard/result/prompt_pilot/r1/*/*/multi_turn/
 !berkeley-function-call-leaderboard/result/prompt_pilot/r1/*/*/multi_turn/BFCL_v4_multi_turn_base_result.json
 
-# Archive only the matching official r1 score JSONs; keep future scores local.
+# Archive the matching official pilot r1 score JSONs.
 berkeley-function-call-leaderboard/score/*
 !berkeley-function-call-leaderboard/score/prompt_pilot/
 berkeley-function-call-leaderboard/score/prompt_pilot/*
@@ -41,6 +41,29 @@ berkeley-function-call-leaderboard/score/prompt_pilot/r1/**
 !berkeley-function-call-leaderboard/score/prompt_pilot/r1/*/*/
 !berkeley-function-call-leaderboard/score/prompt_pilot/r1/*/*/multi_turn/
 !berkeley-function-call-leaderboard/score/prompt_pilot/r1/*/*/multi_turn/BFCL_v4_multi_turn_base_score.json
+
+# Reviewed extension v2_r1 outputs and four diagnostic summaries.
+!berkeley-function-call-leaderboard/result/prompt_extension/
+berkeley-function-call-leaderboard/result/prompt_extension/*
+!berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/
+berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/**
+!berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/*/
+!berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/*/*/
+!berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/*/*/pilot_run.json
+!berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/*/*/multi_turn/
+!berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/*/*/multi_turn/BFCL_v4_multi_turn_base_result.json
+!berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/summary/original.json
+!berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/summary/paraphrase.json
+!berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/summary/information_order.json
+!berkeley-function-call-leaderboard/result/prompt_extension/v2_r1/summary/sentence_structure.json
+!berkeley-function-call-leaderboard/score/prompt_extension/
+berkeley-function-call-leaderboard/score/prompt_extension/*
+!berkeley-function-call-leaderboard/score/prompt_extension/v2_r1/
+berkeley-function-call-leaderboard/score/prompt_extension/v2_r1/**
+!berkeley-function-call-leaderboard/score/prompt_extension/v2_r1/*/
+!berkeley-function-call-leaderboard/score/prompt_extension/v2_r1/*/*/
+!berkeley-function-call-leaderboard/score/prompt_extension/v2_r1/*/*/multi_turn/
+!berkeley-function-call-leaderboard/score/prompt_extension/v2_r1/*/*/multi_turn/BFCL_v4_multi_turn_base_score.json
 
 # Ignore environment variables
 berkeley-function-call-leaderboard/.env

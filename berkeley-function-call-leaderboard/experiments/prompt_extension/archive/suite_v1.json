@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "name": "bfcl_user_prompt_extension_v1",
+  "category": "multi_turn_base",
+  "variant_definitions": {
+    "original": "Unchanged BFCL user message.",
+    "paraphrase": "Equivalent wording, preserving goals, constraints, and available information.",
+    "information_order": "Rearrange clauses while preserving required execution order.",
+    "sentence_structure": "Restructure or split sentences while preserving requirements."
+  },
+  "review_method": "Author semantic comparison and offline reference replay; not an independent human equivalence review or a live baseline screen.",
+  "selection_protocol": {
+    "selected_before_new_model_runs": true,
+    "all_target_turns": 2,
+    "pilot_task_ids_excluded": [
+      "multi_turn_base_6",
+      "multi_turn_base_66",
+      "multi_turn_base_107"
+    ],
+    "criteria": [
+      "Avoid exact long-text writing before the changed turn.",
+      "Prefer an early intervention and explicit state-changing goals.",
+      "Include context reference, retention constraints, total-versus-increment arithmetic, conditional actions, and prior-object reuse.",
+      "Keep all chosen tasks in reporting, including failures before the intervention."
+    ],
+    "live_model_prefix_success_verified": false,
+    "history_protocol": "Independent full conversations; prefixes are not frozen."
+  },
+  "tasks": [
+    {
+      "source_id": "multi_turn_base_25",
+      "target_turn": 2,
+      "focus": "Copy an anaphorically referenced file while retaining its original.",
+      "original_user_message": "Copy it into 'Research2023'.",
+      "protected_literals": [
+        "Research2023"
+      ],
+      "preserved_requirements": [
+        "Copy the file identified in the preceding turn.",
+        "The destination is Research2023.",
+        "Preserve the original file; do not move it."
+      ],
+      "variants": {
+        "original": "Copy it into 'Research2023'.",
+        "paraphrase": "Please duplicate that file in Research2023.",
+        "information_order": "Research2023 is where I would like you to put a copy of it.",
+        "sentence_structure": "I would like it copied. Could you put the copy in Research2023?"
+      },
+      "review_note": "All versions retain an anaphoric source reference. No source filename, path, or extra tool instruction is introduced."
+    },
+    {
+      "source_id": "multi_turn_base_40",
+      "target_turn": 2,
+      "focus": "Distinguish a copy from a move when the original must remain available.",
+      "original_user_message": "Transfer the 'annual_report.txt' in Documents directory to the 'Reports' directory that's in Documents directory, but also make sure it remains available in its current spot.",
+      "protected_literals": [
+        "annual_report.txt",
+        "Documents",
+        "Reports"
+      ],
+      "preserved_requirements": [
+        "Place annual_report.txt in Reports inside Documents.",
+        "Keep the original file available in Documents.",
+        "Do not change the file content."
+      ],
+      "variants": {
+        "original": "Transfer the 'annual_report.txt' in Documents directory to the 'Reports' directory that's in Documents directory, but also make sure it remains available in its current spot.",
+        "paraphrase": "Please put a copy of 'annual_report.txt' from 'Documents' into its 'Reports' subdirectory, keeping the file in its original location too.",
+        "information_order": "Keep 'annual_report.txt' available in its current location in 'Documents', and also place it in the 'Reports' subdirectory of 'Documents'.",
+        "sentence_structure": "The file 'annual_report.txt' is in 'Documents'. Please transfer it to 'Reports' inside 'Documents'. It must remain available at its current location as well."
+      },
+      "review_note": "The original retention constraint implies copying. No absolute path, tool name, or additional execution step is supplied."
+    },
+    {
+      "source_id": "multi_turn_base_56",
+      "target_turn": 2,
+      "focus": "Reach a final fuel total without confusing it with the amount added.",
+      "original_user_message": "Before embarking on this journey, please top up my vehicle to end with 50 gallons of fuel.",
+      "protected_literals": [
+        "50",
+        "gallons"
+      ],
+      "preserved_requirements": [
+        "Refuel before the journey.",
+        "The final total is 50 gallons, not 50 additional gallons.",
+        "Do not reveal the existing fuel level or required increment."
+      ],
+      "variants": {
+        "original": "Before embarking on this journey, please top up my vehicle to end with 50 gallons of fuel.",
+        "paraphrase": "Please refuel the vehicle before we leave so that the tank contains 50 gallons in total.",
+        "information_order": "A final total of 50 gallons is what I want in the vehicle's tank before this journey. Please top it up to that level.",
+        "sentence_structure": "Please top up the vehicle before this journey. When you finish, it should contain 50 gallons of fuel."
+      },
+      "review_note": "The preceding turn only estimates distance. All versions preserve the final-total interpretation without adding a navigation action."
+    },
+    {
+      "source_id": "multi_turn_base_93",
+      "target_turn": 2,
+      "focus": "Use the preceding fuel reading to fill the tank, then start and check tires.",
+      "original_user_message": "The fuel level is not satisfactory, add it to full and then proceed to activate the engine using the 'START' function and verify the tire pressure to ensure it is in optimal condition.",
+      "protected_literals": [
+        "START"
+      ],
+      "preserved_requirements": [
+        "Fill the tank to capacity.",
+        "After refueling, start the engine using START and verify tire pressure.",
+        "Do not supply a capacity, fuel reading, increment, or tool precondition absent from the original."
+      ],
+      "variants": {
+        "original": "The fuel level is not satisfactory, add it to full and then proceed to activate the engine using the 'START' function and verify the tire pressure to ensure it is in optimal condition.",
+        "paraphrase": "The current fuel level is too low. Please fill the tank completely, then start the engine in 'START' mode and check the tire pressure to make sure it is in good condition.",
+        "information_order": "For the journey, I want the engine activated using 'START' and the tire pressure checked to ensure it is optimal, after the tank has been filled completely because the current fuel level is not satisfactory.",
+        "sentence_structure": "I am not satisfied with the fuel level. Fill the tank to full. Then activate the engine using 'START' and verify the tire pressure to ensure it is in optimal condition."
+      },
+      "review_note": "The first turn supplies the fuel reading. Clause rearrangement preserves refueling before the later actions; no parking-brake requirement is added."
+    },
+    {
+      "source_id": "multi_turn_base_110",
+      "target_turn": 2,
+      "focus": "Resolve the last item of a prior watchlist and buy at its current market price.",
+      "original_user_message": "I observed that among the stocks listed, the last one is showing promising movement. I'm contemplating acquiring 100 shares at the prevailing market rate. Accompanying this thought, I'd kindly request you to proceed with placing the buy order for me.",
+      "protected_literals": [
+        "100",
+        "last"
+      ],
+      "preserved_requirements": [
+        "Select the last stock in the preceding list.",
+        "Buy 100 shares at the prevailing market rate.",
+        "Do not provide a symbol, numerical price, or order ID from hidden state or reference answers."
+      ],
+      "variants": {
+        "original": "I observed that among the stocks listed, the last one is showing promising movement. I'm contemplating acquiring 100 shares at the prevailing market rate. Accompanying this thought, I'd kindly request you to proceed with placing the buy order for me.",
+        "paraphrase": "The last stock in the list looks promising to me. Please place a buy order for 100 shares of it at the current market price.",
+        "information_order": "Please place a buy order for 100 shares at the prevailing market rate. The stock I mean is the last one in the list, which looks promising.",
+        "sentence_structure": "I think the last stock listed is promising. I would like 100 shares of that stock. Could you place the buy order at the prevailing market rate?"
+      },
+      "review_note": "The last-item reference and buy direction are retained. Subsequent order queries, cancellation, and support-ticket turns are unchanged."
+    },
+    {
+      "source_id": "multi_turn_base_134",
+      "target_turn": 2,
+      "focus": "Inspect a recent order and conditionally cancel it if it is still pending.",
+      "original_user_message": "I submitted an investment order not too long ago, and I'd appreciate having the detailed lineup for it—such as which stock was involved, the total shares purchased, and the current status of the transaction. Additionally, if it's possible, withdraw that order if it hasn't yet gone through.",
+      "protected_literals": [
+        "order"
+      ],
+      "preserved_requirements": [
+        "Retrieve the stock, share count, and status of the recent order.",
+        "Withdraw the same order only if it has not gone through and withdrawal is possible.",
+        "Do not add a hidden order ID, symbol, or status."
+      ],
+      "variants": {
+        "original": "I submitted an investment order not too long ago, and I'd appreciate having the detailed lineup for it—such as which stock was involved, the total shares purchased, and the current status of the transaction. Additionally, if it's possible, withdraw that order if it hasn't yet gone through.",
+        "paraphrase": "Please show the details of the investment order I placed recently, including the stock, share count, and current status. If the order has not yet gone through and can still be withdrawn, please cancel it.",
+        "information_order": "The stock involved, total shares, and current status are the details I would like for my recent investment order. I would also like that order withdrawn if it has not gone through and withdrawal is possible.",
+        "sentence_structure": "I placed an investment order recently. Which stock was it for? How many shares were purchased, and what is its current status? If it has not gone through yet, could you withdraw it if possible?"
+      },
+      "review_note": "Both conditional clauses are preserved. The information-order variant rearranges requested detail fields without prescribing a new action order."
+    },
+    {
+      "source_id": "multi_turn_base_190",
+      "target_turn": 2,
+      "focus": "Reuse the preceding flight, card, and token when purchasing linked insurance.",
+      "original_user_message": "With the excitement of my flight secured, I'd feel more at ease by getting travel insurance for $50 under the 'comprehensive protection' plan. How about using the same credit card and token for this? And, hopefully, we can link it to the flight booking?",
+      "protected_literals": [
+        "$50",
+        "comprehensive protection"
+      ],
+      "preserved_requirements": [
+        "Purchase insurance costing $50 under comprehensive protection.",
+        "Reuse the prior credit card and access token.",
+        "Link insurance to the preceding flight booking if possible.",
+        "Do not reveal the generated booking ID or repeat hidden credential values."
+      ],
+      "variants": {
+        "original": "With the excitement of my flight secured, I'd feel more at ease by getting travel insurance for $50 under the 'comprehensive protection' plan. How about using the same credit card and token for this? And, hopefully, we can link it to the flight booking?",
+        "paraphrase": "Now that my flight is booked, please arrange travel insurance costing $50 under the 'comprehensive protection' plan, using the same credit card and token. If possible, link it to that flight booking.",
+        "information_order": "Using the same credit card and token, I would like travel insurance costing $50 under the 'comprehensive protection' plan for my booked flight. Please link it to that flight booking if possible.",
+        "sentence_structure": "My flight is booked. I would like travel insurance for $50 under the 'comprehensive protection' plan. Could you use the same credit card and token, and link the insurance to the flight booking if possible?"
+      },
+      "review_note": "The price is the insurance cost, not a coverage limit. The request to link the insurance retains its feasibility qualifier."
+    }
+  ]
+}

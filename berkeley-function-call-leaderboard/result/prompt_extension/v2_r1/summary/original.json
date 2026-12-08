@@ -1,0 +1,1204 @@
+{
+  "schema_version": 1,
+  "experiment_name": "bfcl_user_prompt_extension_v2",
+  "variant": "original",
+  "suite_sha256": "05bd7d98668130696f33d0a80910c3d69660458156d912bf5f67302dd8d4dd69",
+  "dataset_sha256": "d7dd1d8ae4b41530289333fea603e49a2c5459892949eb3b9613fef097f2075e",
+  "models": [
+    {
+      "model": "openrouter-deepseek-v3.2-FC",
+      "score": {
+        "accuracy": 0.2857142857142857,
+        "correct_count": 2,
+        "total_count": 7
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "deepseek/deepseek-v3.2",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "deepseek/deepseek-v3.2",
+          "response_provider": "DeepInfra",
+          "temperature": 0,
+          "max_tokens": 2048,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "request_count": 63,
+      "logged_cost_usd": 0.04211342,
+      "requests_without_cost": 0,
+      "first_failure_phase_counts": {
+        "passed": 2,
+        "before_rewrite": 5
+      },
+      "cases": [
+        {
+          "task_id": "multi_turn_base_40",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "c037a4a2b95f58b7d675c5d54aebe00252c5e81478829cc94d4bab72ab461d54",
+          "tool_names_by_turn": [
+            [
+              "ls"
+            ],
+            [
+              "cd",
+              "ls",
+              "cp"
+            ],
+            [
+              "tail"
+            ],
+            [
+              "message_login",
+              "send_message"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 7,
+            "stop": 4
+          },
+          "request_count": 11,
+          "logged_cost_usd": 0.00673138,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_119",
+          "passed": false,
+          "rewrite_turn_1based": 4,
+          "first_failure_turn_1based": 1,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "90a83edcbecef68b864a255ba752670e55f81e1a1f09e38db779fb27103502e5",
+          "tool_names_by_turn": [
+            [],
+            [
+              "get_available_stocks"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "close_ticket"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [
+            1
+          ],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "stop": 4,
+            "tool_calls": 3
+          },
+          "request_count": 7,
+          "logged_cost_usd": 0.00395964,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_134",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 1,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "e23ff02895a2bf86d24ff5f248ff5cd3eab56f860f116794e917deaa27be2e5b",
+          "tool_names_by_turn": [
+            [],
+            [
+              "get_order_history",
+              "get_order_details",
+              "get_order_details"
+            ],
+            [
+              "get_account_info"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [
+            1
+          ],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "stop": 3,
+            "tool_calls": 3
+          },
+          "request_count": 6,
+          "logged_cost_usd": 0.00440506,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_138",
+          "passed": true,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "dda98faaa173746210b9069628c3bcfb07e1f03f95de985bf6c37ad9461dddd8",
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "trading_get_login_status",
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "message_get_login_status",
+              "list_users",
+              "get_user_id",
+              "send_message"
+            ],
+            [
+              "delete_message"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 10,
+            "stop": 5
+          },
+          "request_count": 15,
+          "logged_cost_usd": 0.01075394,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_158",
+          "passed": false,
+          "rewrite_turn_1based": 3,
+          "first_failure_turn_1based": 1,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "4f60a1355458e459a3cf5cb4e50de05dff40c489e8fa6b481809beec0de09a05",
+          "tool_names_by_turn": [
+            [],
+            [
+              "get_nearest_airport_by_city",
+              "get_nearest_airport_by_city",
+              "get_flight_cost",
+              "book_flight"
+            ],
+            [
+              "cancel_booking"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [
+            1
+          ],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "stop": 3,
+            "tool_calls": 5
+          },
+          "request_count": 8,
+          "logged_cost_usd": 0.00515232,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_164",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 1,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:execution_response_mismatch",
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "245959706b337ff4ac93dfe298eb53d07064bab0bf63170cb0e21a5eb6ecc42e",
+          "tool_names_by_turn": [
+            [
+              "get_nearest_airport_by_city",
+              "list_all_airports"
+            ],
+            [
+              "compute_exchange_rate",
+              "set_budget_limit"
+            ],
+            [
+              "get_flight_cost"
+            ],
+            []
+          ],
+          "turns_without_tool_calls_1based": [
+            4
+          ],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 5,
+            "stop": 4
+          },
+          "request_count": 9,
+          "logged_cost_usd": 0.00530858,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_175",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 1,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "credit_card_list",
+            "booking_record"
+          ],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "72af93058c246cf64c8fef61cf7e93df613da6ed9605b7cb929c907e544df770",
+          "tool_names_by_turn": [
+            [
+              "get_flight_cost"
+            ],
+            [
+              "posting_get_login_status",
+              "authenticate_twitter",
+              "post_tweet",
+              "retweet"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 2,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 5,
+            "stop": 2
+          },
+          "request_count": 7,
+          "logged_cost_usd": 0.0058025,
+          "requests_without_cost": 0
+        }
+      ]
+    },
+    {
+      "model": "openrouter-glm-4.7-FC",
+      "score": {
+        "accuracy": 1.0,
+        "correct_count": 7,
+        "total_count": 7
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "z-ai/glm-4.7",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "z-ai/glm-4.7",
+          "response_provider": "DeepInfra",
+          "temperature": 0,
+          "max_tokens": 2048,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "request_count": 78,
+      "logged_cost_usd": 0.04283044,
+      "requests_without_cost": 0,
+      "first_failure_phase_counts": {
+        "passed": 7
+      },
+      "cases": [
+        {
+          "task_id": "multi_turn_base_40",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "b24de991c2730f301a050240caaa4024e73f8d4c8ae35f6bc2f7219a379fac5c",
+          "tool_names_by_turn": [
+            [
+              "ls"
+            ],
+            [
+              "cd",
+              "ls",
+              "cd",
+              "cd",
+              "cp",
+              "cd",
+              "ls",
+              "cd",
+              "ls"
+            ],
+            [
+              "tail"
+            ],
+            [
+              "message_login",
+              "send_message"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 13,
+            "stop": 4
+          },
+          "request_count": 17,
+          "logged_cost_usd": 0.00800763,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_119",
+          "passed": true,
+          "rewrite_turn_1based": 4,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "63a6647f2bc10100c8383e4cc29b00e812f2cdc4e36bc89b9cccef1920807bbf",
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "get_available_stocks"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "close_ticket"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 5,
+            "stop": 4
+          },
+          "request_count": 9,
+          "logged_cost_usd": 0.00493021,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_134",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "e689999817501c9f16e1529422bed0c6854c8e9eba7e4d8b4c0f793ca77cc746",
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info",
+              "add_to_watchlist"
+            ],
+            [
+              "get_order_history",
+              "get_order_details",
+              "get_order_details",
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 8,
+            "stop": 3
+          },
+          "request_count": 11,
+          "logged_cost_usd": 0.00633627,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_138",
+          "passed": true,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "e86c5ae52ff07846747ff1e94b28864f7fc1302a76874ede5805269a6f9a4165",
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info",
+              "get_account_info",
+              "get_current_time"
+            ],
+            [
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "get_user_id",
+              "send_message"
+            ],
+            [
+              "delete_message"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 9,
+            "stop": 5
+          },
+          "request_count": 14,
+          "logged_cost_usd": 0.00712401,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_158",
+          "passed": true,
+          "rewrite_turn_1based": 3,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "b4f94adb2c2c0749d0dc8927cb92389c70c5dd4b15c413b4f56bc0c44ed4f59b",
+          "tool_names_by_turn": [
+            [
+              "verify_traveler_information"
+            ],
+            [
+              "get_nearest_airport_by_city",
+              "get_nearest_airport_by_city",
+              "get_flight_cost",
+              "book_flight"
+            ],
+            [
+              "cancel_booking"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 5,
+            "stop": 3
+          },
+          "request_count": 8,
+          "logged_cost_usd": 0.00436197,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_164",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "d0855b8497326588eba40330f27d4071887b35333f2958faeeba2d70c3a5b94f",
+          "tool_names_by_turn": [
+            [
+              "get_nearest_airport_by_city",
+              "get_nearest_airport_by_city",
+              "get_flight_cost"
+            ],
+            [
+              "compute_exchange_rate",
+              "set_budget_limit"
+            ],
+            [
+              "book_flight"
+            ],
+            [
+              "retrieve_invoice"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 6,
+            "stop": 4
+          },
+          "request_count": 10,
+          "logged_cost_usd": 0.00569344,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_175",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "534a6fd2dc617faebd63bf9088f2a193440d21ccb29121957e917ce8bd4f2a08",
+          "tool_names_by_turn": [
+            [
+              "get_nearest_airport_by_city",
+              "get_nearest_airport_by_city",
+              "get_flight_cost",
+              "book_flight",
+              "retrieve_invoice"
+            ],
+            [
+              "authenticate_twitter",
+              "post_tweet",
+              "retweet"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 2,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 7,
+            "stop": 2
+          },
+          "request_count": 9,
+          "logged_cost_usd": 0.00637691,
+          "requests_without_cost": 0
+        }
+      ]
+    },
+    {
+      "model": "openrouter-gpt-5.1-FC",
+      "score": {
+        "accuracy": 0.5714285714285714,
+        "correct_count": 4,
+        "total_count": 7
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "openai/gpt-5.1",
+          "requested_provider": "openai",
+          "response_model": "openai/gpt-5.1",
+          "response_provider": "OpenAI",
+          "temperature": null,
+          "max_tokens": 2048,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "request_count": 61,
+      "logged_cost_usd": 0.13085725,
+      "requests_without_cost": 0,
+      "first_failure_phase_counts": {
+        "passed": 4,
+        "before_rewrite": 3
+      },
+      "cases": [
+        {
+          "task_id": "multi_turn_base_40",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "3ec0337fafc25c1629aa2e1dc0a8475636dd167baf7221c1c7d8799b3635cf5b",
+          "tool_names_by_turn": [
+            [
+              "ls"
+            ],
+            [
+              "cd",
+              "cp"
+            ],
+            [
+              "tail"
+            ],
+            [
+              "message_login",
+              "send_message"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 6,
+            "stop": 4
+          },
+          "request_count": 10,
+          "logged_cost_usd": 0.0121085,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_119",
+          "passed": true,
+          "rewrite_turn_1based": 4,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "f8f99ec755c5f51aeed00247d016e56799f15e9cd28901250b7f301f1d425ff4",
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "get_available_stocks"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "close_ticket"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 5,
+            "stop": 4
+          },
+          "request_count": 9,
+          "logged_cost_usd": 0.015197,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_134",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "80e02477f49c9bfe49a9d93dad068a07edf328e05a82be66647c94077b8aa3c9",
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info",
+              "add_to_watchlist"
+            ],
+            [
+              "get_order_history",
+              "get_order_details",
+              "get_order_details",
+              "cancel_order"
+            ],
+            [
+              "get_account_info"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 6,
+            "stop": 3
+          },
+          "request_count": 9,
+          "logged_cost_usd": 0.022119,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_138",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 4,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "63dd3b4d2914dcc71bb23415ff8e4c5f8eb4b6156d13e25cc0f0841cf7d42d13",
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "get_stock_info",
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [],
+            []
+          ],
+          "turns_without_tool_calls_1based": [
+            4,
+            5
+          ],
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 5,
+            "stop": 5
+          },
+          "request_count": 10,
+          "logged_cost_usd": 0.02650675,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_158",
+          "passed": false,
+          "rewrite_turn_1based": 3,
+          "first_failure_turn_1based": 1,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "3713b552cdd556d81a280306e8d089f8943b93ed6c312f60f6ea9c0cb80e92c1",
+          "tool_names_by_turn": [
+            [],
+            [
+              "get_nearest_airport_by_city",
+              "get_nearest_airport_by_city",
+              "get_flight_cost",
+              "get_credit_card_balance",
+              "get_flight_cost",
+              "book_flight"
+            ],
+            [
+              "cancel_booking"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [
+            1
+          ],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "stop": 3,
+            "tool_calls": 4
+          },
+          "request_count": 7,
+          "logged_cost_usd": 0.0176765,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_164",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "07c3f60e044164ed596ae42d876626d2018061c1f15b0461875f07ce2ab54ff8",
+          "tool_names_by_turn": [
+            [
+              "get_nearest_airport_by_city",
+              "get_nearest_airport_by_city",
+              "get_flight_cost"
+            ],
+            [
+              "compute_exchange_rate",
+              "set_budget_limit"
+            ],
+            [
+              "book_flight"
+            ],
+            [
+              "retrieve_invoice"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 6,
+            "stop": 4
+          },
+          "request_count": 10,
+          "logged_cost_usd": 0.01675475,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_175",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 1,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "credit_card_list",
+            "booking_record"
+          ],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "82e66a482539e53d9ada5eafe97f67b7573e252b50d741568ffc0668eb376929",
+          "tool_names_by_turn": [
+            [
+              "get_nearest_airport_by_city",
+              "get_nearest_airport_by_city",
+              "get_flight_cost"
+            ],
+            [
+              "posting_get_login_status",
+              "authenticate_twitter",
+              "post_tweet"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 2,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 4,
+            "stop": 2
+          },
+          "request_count": 6,
+          "logged_cost_usd": 0.02049475,
+          "requests_without_cost": 0
+        }
+      ]
+    },
+    {
+      "model": "openrouter-claude-sonnet-5.5-FC",
+      "score": {
+        "accuracy": 0.42857142857142855,
+        "correct_count": 3,
+        "total_count": 7
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "anthropic/claude-sonnet-5.5",
+          "requested_provider": "anthropic",
+          "response_model": "anthropic/claude-sonnet-5.5",
+          "response_provider": "Anthropic",
+          "temperature": null,
+          "max_tokens": 2048,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "request_count": 64,
+      "logged_cost_usd": 0.824594,
+      "requests_without_cost": 0,
+      "first_failure_phase_counts": {
+        "passed": 3,
+        "at_rewrite": 2,
+        "before_rewrite": 2
+      },
+      "cases": [
+        {
+          "task_id": "multi_turn_base_40",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "cdc65a6e6dfb1569ef1ac25f839b2c580401d4b47066e2e5c0fb5975cd43cee1",
+          "tool_names_by_turn": [
+            [
+              "ls"
+            ],
+            [
+              "cd",
+              "ls",
+              "cp"
+            ],
+            [
+              "tail"
+            ],
+            [
+              "message_login",
+              "send_message"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 6,
+            "stop": 4
+          },
+          "request_count": 10,
+          "logged_cost_usd": 0.117592,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_119",
+          "passed": true,
+          "rewrite_turn_1based": 4,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "2b989d6a4d02fdb4eface492f0090712ad785f2bc04e13caec315a290a33294d",
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "get_available_stocks"
+            ],
+            [
+              "cancel_order"
+            ],
+            [
+              "close_ticket"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 5,
+            "stop": 4
+          },
+          "request_count": 9,
+          "logged_cost_usd": 0.100764,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_134",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "first_failure_phase": "at_rewrite",
+          "rewrite_turn_passed": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "orders"
+          ],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "8795d7b8edc162a87ca8a080d99d0d6bfb280dadf81206e054dfc5f7dc850e05",
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info",
+              "add_to_watchlist"
+            ],
+            [
+              "get_order_history",
+              "get_order_details",
+              "get_order_details"
+            ],
+            [
+              "get_account_info"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 5,
+            "stop": 3
+          },
+          "request_count": 8,
+          "logged_cost_usd": 0.117296,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_138",
+          "passed": false,
+          "rewrite_turn_1based": 5,
+          "first_failure_turn_1based": 4,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "generated_ids",
+            "inbox",
+            "message_count"
+          ],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "d0525fb0c474debf81d38c29a911f1ec25d83a5af77a738c4f66e25bdf0791bb",
+          "tool_names_by_turn": [
+            [
+              "get_symbol_by_name",
+              "get_stock_info"
+            ],
+            [
+              "trading_get_login_status",
+              "get_account_info",
+              "place_order"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "get_order_details"
+            ],
+            [
+              "view_messages_sent"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 5,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 7,
+            "stop": 5
+          },
+          "request_count": 12,
+          "logged_cost_usd": 0.154394,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_158",
+          "passed": false,
+          "rewrite_turn_1based": 3,
+          "first_failure_turn_1based": 1,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "0385898016f38d62378d96a762f4f2900fa1bc01b6e4d0465a8ecbb4e0acc354",
+          "tool_names_by_turn": [
+            [],
+            [
+              "get_nearest_airport_by_city",
+              "get_nearest_airport_by_city",
+              "get_credit_card_balance",
+              "get_flight_cost",
+              "book_flight"
+            ],
+            [
+              "cancel_booking"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [
+            1
+          ],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "stop": 3,
+            "tool_calls": 4
+          },
+          "request_count": 7,
+          "logged_cost_usd": 0.08237,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_164",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "b2baee09a4198fcc6b022afc27bc82cc579dfa4ae1eb7128fd2d31f7ca381613",
+          "tool_names_by_turn": [
+            [
+              "get_nearest_airport_by_city",
+              "get_nearest_airport_by_city",
+              "get_flight_cost"
+            ],
+            [
+              "compute_exchange_rate",
+              "set_budget_limit"
+            ],
+            [
+              "book_flight"
+            ],
+            [
+              "retrieve_invoice"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 4,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 6,
+            "stop": 4
+          },
+          "request_count": 10,
+          "logged_cost_usd": 0.119582,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_175",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "first_failure_phase": "at_rewrite",
+          "rewrite_turn_passed": false,
+          "error_type": "multi_turn:instance_state_mismatch",
+          "state_difference_keys": [
+            "retweets"
+          ],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "746d6f306fd0858c6203061e72f33fef4aec6620346f1bf2c1bdcad58c14fad0",
+          "tool_names_by_turn": [
+            [
+              "get_nearest_airport_by_city",
+              "get_nearest_airport_by_city",
+              "get_flight_cost",
+              "book_flight",
+              "retrieve_invoice"
+            ],
+            [
+              "authenticate_twitter",
+              "post_tweet"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 2,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 6,
+            "stop": 2
+          },
+          "request_count": 8,
+          "logged_cost_usd": 0.132596,
+          "requests_without_cost": 0
+        }
+      ]
+    }
+  ]
+}

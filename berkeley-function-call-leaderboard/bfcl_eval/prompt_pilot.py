@@ -57,28 +57,40 @@ def load_pilot(path=None):
     return pilot, sources
 
 
-def build_entries(variant, with_tools=False, path=None):
+def build_entries(variant, with_tools=False, path=None, utf8_inputs=False):
     if variant not in VARIANTS:
         raise ValueError(f"Unknown pilot variant: {variant}")
     pilot, sources = load_pilot(path)
-    if with_tools:
+    if with_tools and not utf8_inputs:
         from bfcl_eval.utils import load_dataset_entry
         sources = {entry["id"]: entry for entry in load_dataset_entry("multi_turn_base")}
     entries = []
     for task in pilot["tasks"]:
         entry = deepcopy(sources[task["source_id"]])
+        if with_tools and utf8_inputs:
+            from bfcl_eval.constants.executable_backend_config import (
+                MULTI_TURN_FUNC_DOC_FILE_MAPPING,
+            )
+            entry["function"] = []
+            for class_name in entry["involved_classes"]:
+                entry["function"].extend(read_jsonl(
+                    PACKAGE_ROOT / "data/multi_turn_func_doc"
+                    / MULTI_TURN_FUNC_DOC_FILE_MAPPING[class_name]
+                ))
         entry["question"][task["target_turn"] - 1][0]["content"] = task["variants"][variant]
         entries.append(entry)
     return entries
 
 
-def pilot_fingerprint():
-    return hashlib.sha256((PILOT_DIR / "pilot.json").read_bytes()).hexdigest()
+def pilot_fingerprint(path=None):
+    path = Path(path) if path is not None else PILOT_DIR / "pilot.json"
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def export_datasets():
+def export_datasets(path=None):
     """Write full task records for inspection; no tools or answers are added."""
+    folder = Path(path).parent if path is not None else PILOT_DIR
     for variant in VARIANTS:
-        entries = build_entries(variant)
+        entries = build_entries(variant, path=path)
         text = "".join(json.dumps(entry, ensure_ascii=False) + "\n" for entry in entries)
-        (PILOT_DIR / f"tasks_{variant}.jsonl").write_text(text, encoding="utf-8")
+        (folder / f"tasks_{variant}.jsonl").write_text(text, encoding="utf-8")
