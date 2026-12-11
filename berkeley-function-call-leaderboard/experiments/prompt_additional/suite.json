@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "name": "bfcl_user_prompt_additional_v1",
+  "category": "multi_turn_base",
+  "revision": 1,
+  "default_run_label": "v1_r1",
+  "variant_definitions": {
+    "original": "Unchanged BFCL user message.",
+    "paraphrase": "Equivalent wording.",
+    "information_order": "Rearranged information.",
+    "sentence_structure": "Restructured sentences."
+  },
+  "review_method": "Semantic comparison and offline reference replay.",
+  "selection_protocol": {
+    "selected_before_new_model_runs": true,
+    "history_protocol": "Independent full conversations; prefixes are not frozen."
+  },
+  "tasks": [
+    {
+      "source_id": "multi_turn_base_157",
+      "target_turn": 3,
+      "domain": "airfare_lookup",
+      "focus": "Retrieve airfare using the previously identified airport.",
+      "original_user_message": "I'm organizing a trip soon and need the flight cost from my nearest airport to Pinehaven on March 3, 2026, traveling in business class.",
+      "protected_literals": [
+        "Pinehaven",
+        "March 3, 2026",
+        "business class"
+      ],
+      "preserved_requirements": [
+        "Use the previously identified nearest airport.",
+        "Use Pinehaven as the destination.",
+        "Preserve the date and travel class.",
+        "Retrieve the flight cost without booking."
+      ],
+      "variants": {
+        "original": "I'm organizing a trip soon and need the flight cost from my nearest airport to Pinehaven on March 3, 2026, traveling in business class.",
+        "paraphrase": "I'm planning an upcoming trip and would like to know the airfare from my nearest airport to Pinehaven on March 3, 2026, in business class.",
+        "information_order": "For business class travel on March 3, 2026, could you tell me the flight cost to Pinehaven from my nearest airport? I'm organizing an upcoming trip.",
+        "sentence_structure": "I'm organizing a trip soon. I want to travel from my nearest airport to Pinehaven on March 3, 2026, in business class. Could you find the flight cost?"
+      },
+      "review_note": "All variants preserve the contextual origin without revealing its airport code."
+    },
+    {
+      "source_id": "multi_turn_base_155",
+      "target_turn": 2,
+      "domain": "insurance",
+      "focus": "Purchase insurance using the previously used payment method.",
+      "original_user_message": "After booking my flight, I'd like to cover myself against any unforeseen issues. Can you purchase comprehensive travel insurance for $120, using the same credit card I used for the flight booking, to ensure I'm protected throughout my journey?",
+      "protected_literals": [
+        "$120"
+      ],
+      "preserved_requirements": [
+        "Purchase comprehensive travel insurance after booking.",
+        "Preserve the $120 price.",
+        "Reuse the credit card from the flight booking.",
+        "Associate insurance with the existing journey."
+      ],
+      "variants": {
+        "original": "After booking my flight, I'd like to cover myself against any unforeseen issues. Can you purchase comprehensive travel insurance for $120, using the same credit card I used for the flight booking, to ensure I'm protected throughout my journey?",
+        "paraphrase": "Now that my flight is booked, please purchase comprehensive travel insurance for $120 using the credit card I paid for the flight with, so I'm protected against unexpected issues during my journey.",
+        "information_order": "Using the same credit card I used for the flight booking, could you purchase comprehensive travel insurance for $120 now that the flight is booked? I'd like protection against unforeseen issues throughout my journey.",
+        "sentence_structure": "My flight has been booked. I'd like protection against unforeseen issues throughout my journey. Could you purchase comprehensive travel insurance for $120? Please use the same credit card as the flight booking."
+      },
+      "review_note": "All variants preserve the payment reference without exposing hidden booking details."
+    }
+  ]
+}

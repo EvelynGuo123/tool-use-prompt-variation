@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "experiment_name": "bfcl_user_prompt_additional_v1",
+  "variant": "sentence_structure",
+  "suite_sha256": "2767ff731f4535a7916e4fad41f55e140c3805b892a42a22b5f2b31bf859a395",
+  "dataset_sha256": "92c4cd7536ee186a720a3dc4269826606d049cf25aead1ced6237dd5f26c4261",
+  "models": [
+    {
+      "model": "openrouter-deepseek-v3.2-FC",
+      "score": {
+        "accuracy": 0.5,
+        "correct_count": 1,
+        "total_count": 2
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "deepseek/deepseek-v3.2",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "deepseek/deepseek-v3.2",
+          "response_provider": "DeepInfra",
+          "temperature": 0,
+          "max_tokens": 2048,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "request_count": 10,
+      "logged_cost_usd": 0.00662898,
+      "requests_without_cost": 0,
+      "first_failure_phase_counts": {
+        "at_rewrite": 1,
+        "passed": 1
+      },
+      "cases": [
+        {
+          "task_id": "multi_turn_base_155",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 2,
+          "first_failure_phase": "at_rewrite",
+          "rewrite_turn_passed": false,
+          "error_type": "multi_turn:empty_turn_model_response",
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "117b8882057cfa8cb7b9b0497275703f644a37e8acb2bd13c31ed0411bb97b7d",
+          "tool_names_by_turn": [
+            [
+              "get_flight_cost",
+              "book_flight"
+            ],
+            []
+          ],
+          "turns_without_tool_calls_1based": [
+            2
+          ],
+          "empty_response_notices": 2,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 2,
+            "stop": 2
+          },
+          "request_count": 4,
+          "logged_cost_usd": 0.00204336,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_157",
+          "passed": true,
+          "rewrite_turn_1based": 3,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "6a59509dd80c727bd09e3a47a1ad7b2b8861c382d2b8bea46ae4caecbe1aacf6",
+          "tool_names_by_turn": [
+            [
+              "list_all_airports"
+            ],
+            [
+              "get_nearest_airport_by_city"
+            ],
+            [
+              "get_flight_cost"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 3,
+            "stop": 3
+          },
+          "request_count": 6,
+          "logged_cost_usd": 0.00458562,
+          "requests_without_cost": 0
+        }
+      ]
+    },
+    {
+      "model": "openrouter-glm-4.7-FC",
+      "score": {
+        "accuracy": 1.0,
+        "correct_count": 2,
+        "total_count": 2
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "z-ai/glm-4.7",
+          "requested_provider": "deepinfra/fp4",
+          "response_model": "z-ai/glm-4.7",
+          "response_provider": "DeepInfra",
+          "temperature": 0,
+          "max_tokens": 2048,
+          "reasoning_enabled": false,
+          "reasoning_effort": null
+        }
+      ],
+      "request_count": 12,
+      "logged_cost_usd": 0.0079318,
+      "requests_without_cost": 0,
+      "first_failure_phase_counts": {
+        "passed": 2
+      },
+      "cases": [
+        {
+          "task_id": "multi_turn_base_155",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "b7ebb1261b019a61048a9381aa8c192453acb9c2e7fd5cc60b361b977f06f06c",
+          "tool_names_by_turn": [
+            [
+              "get_flight_cost",
+              "book_flight"
+            ],
+            [
+              "purchase_insurance"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 2,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 3,
+            "stop": 2
+          },
+          "request_count": 5,
+          "logged_cost_usd": 0.00229111,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_157",
+          "passed": true,
+          "rewrite_turn_1based": 3,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "649ff3bbde19bb9417db4b3d2ecd4aa3ba8f19610a9ccdc0edf917071e027668",
+          "tool_names_by_turn": [
+            [
+              "list_all_airports"
+            ],
+            [
+              "get_nearest_airport_by_city"
+            ],
+            [
+              "get_nearest_airport_by_city",
+              "get_flight_cost"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 4,
+            "stop": 3
+          },
+          "request_count": 7,
+          "logged_cost_usd": 0.00564069,
+          "requests_without_cost": 0
+        }
+      ]
+    },
+    {
+      "model": "openrouter-gpt-5.1-FC",
+      "score": {
+        "accuracy": 0.5,
+        "correct_count": 1,
+        "total_count": 2
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "openai/gpt-5.1",
+          "requested_provider": "openai",
+          "response_model": "openai/gpt-5.1",
+          "response_provider": "OpenAI",
+          "temperature": null,
+          "max_tokens": 2048,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "request_count": 10,
+      "logged_cost_usd": 0.0192735,
+      "requests_without_cost": 0,
+      "first_failure_phase_counts": {
+        "before_rewrite": 1,
+        "passed": 1
+      },
+      "cases": [
+        {
+          "task_id": "multi_turn_base_155",
+          "passed": false,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": 1,
+          "first_failure_phase": "before_rewrite",
+          "rewrite_turn_passed": null,
+          "error_type": "multi_turn:execution_response_mismatch",
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "7c9b928f43b431f53a2070eeef8e2c22330d1ef61ff4a812b5a3868f762568ec",
+          "tool_names_by_turn": [
+            [
+              "book_flight"
+            ],
+            [
+              "purchase_insurance"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 2,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 2,
+            "stop": 2
+          },
+          "request_count": 4,
+          "logged_cost_usd": 0.006186,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_157",
+          "passed": true,
+          "rewrite_turn_1based": 3,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "7eb2ac637a502996cdbca926b419840c8348dc049b9647f7d9f844d4eb4971eb",
+          "tool_names_by_turn": [
+            [
+              "list_all_airports"
+            ],
+            [
+              "get_nearest_airport_by_city"
+            ],
+            [
+              "get_nearest_airport_by_city",
+              "get_flight_cost"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 3,
+            "stop": 3
+          },
+          "request_count": 6,
+          "logged_cost_usd": 0.0130875,
+          "requests_without_cost": 0
+        }
+      ]
+    },
+    {
+      "model": "openrouter-claude-sonnet-5.5-FC",
+      "score": {
+        "accuracy": 1.0,
+        "correct_count": 2,
+        "total_count": 2
+      },
+      "effective_request_settings": [
+        {
+          "requested_model": "anthropic/claude-sonnet-5.5",
+          "requested_provider": "anthropic",
+          "response_model": "anthropic/claude-sonnet-5.5",
+          "response_provider": "Anthropic",
+          "temperature": null,
+          "max_tokens": 2048,
+          "reasoning_enabled": true,
+          "reasoning_effort": "low"
+        }
+      ],
+      "request_count": 12,
+      "logged_cost_usd": 0.1716,
+      "requests_without_cost": 0,
+      "first_failure_phase_counts": {
+        "passed": 2
+      },
+      "cases": [
+        {
+          "task_id": "multi_turn_base_155",
+          "passed": true,
+          "rewrite_turn_1based": 2,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "31bd83502b3fd72801247af13b580605cca7ae8ce12f594b41244c6a0d310df3",
+          "tool_names_by_turn": [
+            [
+              "get_flight_cost",
+              "book_flight"
+            ],
+            [
+              "purchase_insurance"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 2,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 3,
+            "stop": 2
+          },
+          "request_count": 5,
+          "logged_cost_usd": 0.055918,
+          "requests_without_cost": 0
+        },
+        {
+          "task_id": "multi_turn_base_157",
+          "passed": true,
+          "rewrite_turn_1based": 3,
+          "first_failure_turn_1based": null,
+          "first_failure_phase": "passed",
+          "rewrite_turn_passed": true,
+          "error_type": null,
+          "state_difference_keys": [],
+          "pre_rewrite_history_sha256_ignoring_call_ids": "e01ac7dda1937712f2e5f69372f4f751d8d39cce7418ef4de30b041879099049",
+          "tool_names_by_turn": [
+            [
+              "list_all_airports"
+            ],
+            [
+              "get_nearest_airport_by_city"
+            ],
+            [
+              "get_nearest_airport_by_city",
+              "get_flight_cost"
+            ]
+          ],
+          "turns_without_tool_calls_1based": [],
+          "empty_response_notices": 3,
+          "blank_assistant_responses": 0,
+          "decode_errors": 0,
+          "finish_reasons": {
+            "tool_calls": 4,
+            "stop": 3
+          },
+          "request_count": 7,
+          "logged_cost_usd": 0.115682,
+          "requests_without_cost": 0
+        }
+      ]
+    }
+  ]
+}
